@@ -19,12 +19,17 @@ Gem::Specification.new do |spec|
   spec.files = [
     "LICENSE",
     "README.md",
+    "CHANGELOG.md",
+    "exe/spin-top",
+    *Dir.glob("{examples,native,tool,web}/**/*.{rb,c,h,html}", base: __dir__).sort,
     "spin.toml",
     "spin-top.rb",
     "spin_top.rb",
     *Dir.glob("lib/**/*.rb", base: __dir__).sort,
     *Dir.glob("sig/**/*.rbs", base: __dir__).sort,
   ].uniq
+  spec.bindir = "exe"
+  spec.executables = ["spin-top"]
   spec.require_paths = ["lib"]
   # rbs -I sig validate checks the signatures in sig/ (bin/verify runs it).
   spec.add_development_dependency "rbs", ">= 3.4", "< 5"

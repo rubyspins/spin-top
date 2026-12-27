@@ -57,7 +57,7 @@ puts "grown=#{screen.size} checksum=#{screen.checksum}"
 box = SpinTop::Mesh.new.box(0, 0, 0, 1, 2, 3, 0xFFFFFF)
 puts "box=#{box.vertices.length / SpinTop::Mesh::VERTEX} first=#{box.vertices[0, 4].inspect}"
 ball = SpinTop::Mesh.new.ball(0, 0, 0, 1.0, 0xFFCC00, rings: 4)
-puts "ball=#{ball.vertices.length / SpinTop::Mesh::VERTEX} sum=#{ball.vertices.sum}"
+puts "ball=#{ball.vertices.length / SpinTop::Mesh::VERTEX} sum=#{ball.vertices.reduce(7) { |sum, number| (sum * 31 + number) & 0xFFFFFF }}"
 
 # Sounds
 SpinTop::Sound.new(:square, from: 440, ms: 60).play

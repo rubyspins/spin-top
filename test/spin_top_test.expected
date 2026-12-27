@@ -14,7 +14,7 @@ centered=100
 camera=[4, 0, 1500, 4000, 0, 0, 0, 50]
 grown=12000 checksum=9466263
 box=36 first=[-500, -1000, 1500, 16777215]
-ball=192 sum=3218669568
+ball=192 sum=9314311
 sounds=[0, 440, 440, 60, 30, 0, 2, 100, 50, 30, 10, 5]
 wave_error=No such wave: sine
 walker=3 jumps=1 drawn_at=3 size=8

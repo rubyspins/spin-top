@@ -63,7 +63,47 @@ module SpinTop
       self
     end
 
+    # The height of the surface over or under the point x, z: the highest that is not above `below`, or nil for none.
+    # It is where a thing stands on this mesh, when the mesh is drawn at 0, 0, 0 and not turned.
+    def height_at(x, z, below: 1_000_000.0)
+      found = nil
+      px = x * 1000.0
+      pz = z * 1000.0
+      index = 0
+      while index < @vertices.length
+        height = height_in(index, px, pz)
+        found = height if height && height <= below && (found.nil? || height > found)
+        index += VERTEX * 3
+      end
+      found
+    end
+
+    # One corner, in thousandths.
+    def corner(x, y, z, color)
+      @vertices << x
+      @vertices << y
+      @vertices << z
+      @vertices << color
+    end
+
     private
+
+    # The height of the triangle at this index over the point, or nil when the point is beside it.
+    def height_in(index, px, pz)
+      ax = @vertices[index] - px
+      az = @vertices[index + 2] - pz
+      bx = @vertices[index + 4] - px
+      bz = @vertices[index + 6] - pz
+      cx = @vertices[index + 8] - px
+      cz = @vertices[index + 10] - pz
+      a = bx * cz - bz * cx
+      b = cx * az - cz * ax
+      c = ax * bz - az * bx
+      whole = a + b + c
+      return nil if whole == 0 || a * whole < 0 || b * whole < 0 || c * whole < 0
+
+      (a * @vertices[index + 1] + b * @vertices[index + 5] + c * @vertices[index + 9]) / whole / 1000.0
+    end
 
     def patch(x, y, z, radius, top, bottom, left, right, color)
       ty = y + radius * Math.cos(top)
@@ -77,10 +117,7 @@ module SpinTop
     end
 
     def vertex(x, y, z, color)
-      @vertices << (x * 1000).round
-      @vertices << (y * 1000).round
-      @vertices << (z * 1000).round
-      @vertices << color
+      corner((x * 1000).round.to_i, (y * 1000).round.to_i, (z * 1000).round.to_i, color)
     end
   end
 end

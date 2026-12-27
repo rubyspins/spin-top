@@ -4,6 +4,7 @@ require "optparse"
 require_relative "android"
 require_relative "desktop"
 require_relative "ios"
+require_relative "model"
 require_relative "switch"
 require_relative "web"
 
@@ -13,7 +14,7 @@ module SpinTopTool
   # The command `spin-top`.
   class Command
     USAGE = <<~TEXT
-      Usage: spin-top COMMAND [options] game.rb
+      Usage: spin-top COMMAND [options] FILE
 
         run      build the game for this computer, and play it
         build    build the game for this computer
@@ -21,6 +22,7 @@ module SpinTopTool
         switch   build a homebrew program for Nintendo Switch
         ios      build an app for the iOS simulator
         android  build an APK for Android phones
+        model    write a model, an .obj, .gltf or .glb file, as Ruby
     TEXT
     TARGETS = { "run" => Desktop, "build" => Desktop, "web" => Web, "switch" => Switch, "ios" => Ios,
                 "android" => Android }.freeze
@@ -34,6 +36,8 @@ module SpinTopTool
     # Answers the exit status.
     def run(arguments)
       name, program = parser.parse(arguments)
+      return model(program) if name == "model" && program
+
       target = TARGETS[name]
       return usage unless target && program
 
@@ -48,6 +52,14 @@ module SpinTopTool
     end
 
     private
+
+    def model(path)
+      model = Model.new(path)
+      output = model.build
+      model.warnings.each { |warning| @err.puts "spin-top: #{warning}" }
+      @out.puts output
+      0
+    end
 
     def parser
       OptionParser.new(USAGE) do |options|

@@ -24,14 +24,14 @@
 #endif
 
 /* The commands, as in screen.rb. */
-enum { CLEAR = 1, RECT = 2, SPRITE = 3, CAMERA = 4, MESH = 5 };
+enum { CLEAR = 1, RECT = 2, SPRITE = 3, CAMERA = 4, MESH = 5, BLEND = 6 };
 enum { FLIP_X = 1, FLIP_Y = 2 };
 enum { ATLAS = 1024, BATCH = 6 * 2048 };
 
 typedef struct { float x, y, u, v; uint8_t color[4]; } Corner;
 typedef struct { float position[3], normal[3]; uint8_t color[4]; } Vertex;
 typedef struct { int x, y, w, h; } Sprite;
-typedef struct { GLuint array, buffer; int count; } Mesh;
+typedef struct { GLuint array, buffer; int count, next; } Mesh; /* next: the mesh its array would turn into */
 
 static Sprite *sprites;
 static int sprite_count;
@@ -39,7 +39,7 @@ static Mesh *meshes;
 static int mesh_count;
 
 static GLuint atlas, flat_program, flat_array, flat_buffer, solid_program;
-static GLint flat_size, solid_view, solid_model;
+static GLint flat_size, solid_view, solid_model, solid_blend;
 static int shelf_x = 4, shelf_y, shelf_height = 4;
 static Corner batch[BATCH];
 static int batched;
@@ -131,9 +131,10 @@ int st_render_open(void)
              "void main() { shown = texture(atlas, at) * tint; if (shown.a < 0.5) discard; }");
     solid_program = program(
         GLSL "layout(location = 0) in vec3 place; layout(location = 1) in vec3 normal; layout(location = 2) in vec4 color;"
-             "uniform mat4 view; uniform mat4 model; out vec4 lit;"
-             "void main() { gl_Position = view * model * vec4(place, 1.0);"
-             "  float light = max(dot(normalize(mat3(model) * normal), normalize(vec3(0.4, 0.8, 0.6))), 0.0);"
+             "layout(location = 3) in vec3 next_place; layout(location = 4) in vec3 next_normal;"
+             "uniform mat4 view; uniform mat4 model; uniform float blend; out vec4 lit;"
+             "void main() { gl_Position = view * model * vec4(mix(place, next_place, blend), 1.0);"
+             "  float light = max(dot(normalize(mat3(model) * mix(normal, next_normal, blend)), normalize(vec3(0.4, 0.8, 0.6))), 0.0);"
              "  lit = vec4(color.rgb * (0.4 + 0.6 * light), 1.0); }",
         GLSL "in vec4 lit; out vec4 shown; void main() { shown = lit; }");
     if (!flat_program || !solid_program) return 0;
@@ -141,6 +142,7 @@ int st_render_open(void)
     flat_size = glGetUniformLocation(flat_program, "size");
     solid_view = glGetUniformLocation(solid_program, "view");
     solid_model = glGetUniformLocation(solid_program, "model");
+    solid_blend = glGetUniformLocation(solid_program, "blend");
     open_atlas();
 
     glGenVertexArrays(1, &flat_array);
@@ -199,6 +201,13 @@ static void face(Vertex *corner)
         for (int i = 0; i < 3; i++) corner[c].normal[i] = length > 0 ? n[i] / length : 0;
 }
 
+/* The bound array blends into the mesh of the bound buffer. */
+static void blend_attributes(void)
+{
+    attribute(3, 3, GL_FLOAT, sizeof(Vertex), offsetof(Vertex, position));
+    attribute(4, 3, GL_FLOAT, sizeof(Vertex), offsetof(Vertex, normal));
+}
+
 int st_mesh(int id, const int64_t *vertices, int count)
 {
     Vertex *made = malloc((count + 1) * sizeof *made);
@@ -215,7 +224,7 @@ int st_mesh(int id, const int64_t *vertices, int count)
     }
     for (int i = 0; i + 2 < count; i += 3) face(made + i);
 
-    Mesh mesh = {0, 0, count};
+    Mesh mesh = {0, 0, count, id};
     glGenVertexArrays(1, &mesh.array);
     glBindVertexArray(mesh.array);
     glGenBuffers(1, &mesh.buffer);
@@ -224,6 +233,7 @@ int st_mesh(int id, const int64_t *vertices, int count)
     attribute(0, 3, GL_FLOAT, sizeof(Vertex), offsetof(Vertex, position));
     attribute(1, 3, GL_FLOAT, sizeof(Vertex), offsetof(Vertex, normal));
     attribute(2, 4, GL_UNSIGNED_BYTE, sizeof(Vertex), offsetof(Vertex, color));
+    blend_attributes();
     free(made);
     meshes[id] = mesh;
     mesh_count = id + 1;
@@ -326,17 +336,17 @@ static void look(const int64_t *c, float aspect)
     glClear(GL_DEPTH_BUFFER_BIT);
 }
 
-static void draw_mesh(const int64_t *c)
+static void draw_mesh(int64_t id, int64_t next, float blend, const int64_t *c)
 {
-    if (c[0] < 0 || c[0] >= mesh_count) return;
+    if (id < 0 || id >= mesh_count || next < 0 || next >= mesh_count) return;
 
-    float x = c[4] / 1000.0f, y = c[5] / 1000.0f, z = c[6] / 1000.0f, s = c[7] / 1000.0f;
+    float x = c[3] / 1000.0f, y = c[4] / 1000.0f, z = c[5] / 1000.0f, s = c[6] / 1000.0f;
     float cx = cosf(x), sx = sinf(x), cy = cosf(y), sy = sinf(y), cz = cosf(z), sz = sinf(z);
     float model[16] = {
         s * cz * cy, s * sz * cy, s * -sy, 0,
         s * (cz * sy * sx - sz * cx), s * (sz * sy * sx + cz * cx), s * cy * sx, 0,
         s * (cz * sy * cx + sz * sx), s * (sz * sy * cx - cz * sx), s * cy * cx, 0,
-        c[1] / 1000.0f, c[2] / 1000.0f, c[3] / 1000.0f, 1};
+        c[0] / 1000.0f, c[1] / 1000.0f, c[2] / 1000.0f, 1};
 
     flush();
     glEnable(GL_DEPTH_TEST);
@@ -344,8 +354,15 @@ static void draw_mesh(const int64_t *c)
     glUseProgram(solid_program);
     glUniformMatrix4fv(solid_view, 1, GL_FALSE, view);
     glUniformMatrix4fv(solid_model, 1, GL_FALSE, model);
-    glBindVertexArray(meshes[c[0]].array);
-    glDrawArrays(GL_TRIANGLES, 0, meshes[c[0]].count);
+    glUniform1f(solid_blend, blend);
+    Mesh *mesh = &meshes[id];
+    glBindVertexArray(mesh->array);
+    if (blend > 0 && mesh->next != next) {
+        glBindBuffer(GL_ARRAY_BUFFER, meshes[next].buffer);
+        blend_attributes();
+        mesh->next = (int)next;
+    }
+    glDrawArrays(GL_TRIANGLES, 0, blend > 0 ? SDL_min(mesh->count, meshes[next].count) : mesh->count);
 }
 
 static void clear(int64_t color)
@@ -383,7 +400,8 @@ void st_render(const int64_t *list, int size, int width, int height, int window_
         case RECT: flat(c[0], c[1], c[2], c[3], 1, 1, 2, 2, c[4]); at += 6; break;
         case SPRITE: draw_sprite(c); at += 7; break;
         case CAMERA: flush(); look(c, width / (float)height); at += 8; break;
-        case MESH: draw_mesh(c); at += 9; break;
+        case MESH: draw_mesh(c[0], c[0], 0, c + 1); at += 9; break;
+        case BLEND: draw_mesh(c[0], c[1], c[2] / 1000.0f, c + 3); at += 11; break;
         default: at = size; /* not a list from screen.rb */
         }
     }

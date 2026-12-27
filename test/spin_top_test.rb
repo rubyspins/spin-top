@@ -63,6 +63,54 @@ puts "box=#{box.vertices.length / SpinTop::Mesh::VERTEX} first=#{box.vertices[0,
 ball = SpinTop::Mesh.new.ball(0, 0, 0, 1.0, 0xFFCC00, rings: 4)
 puts "ball=#{ball.vertices.length / SpinTop::Mesh::VERTEX} sum=#{ball.vertices.reduce(7) { |sum, number| (sum * 31 + number) & 0xFFFFFF }}"
 
+# The height of a mesh: a slope from 0 to 1, with a roof over it
+slope = SpinTop::Mesh.new.quad(0, 0, 1, 2, 1, 1, 2, 1, 0, 0, 0, 0, 0xFFFFFF).quad(0, 5, 1, 2, 5, 1, 2, 5, 0, 0, 5, 0, 0xFFFFFF)
+puts "height=#{slope.height_at(0.5, 0.25, below: 3)} roof=#{slope.height_at(0.5, 0.25)} beside=#{slope.height_at(3, 0).nil?}"
+
+# Models
+flag = SpinTop::Model.new(<<~MODEL)
+  color ff0000
+  face 0 1 2
+  color 00ff00
+  face 0 2 3
+  clip wave 0 2 1000
+  clip still 2 0 1
+  pose 0 0 0 1000 0 0 1000 1000 0 0 1000 0
+  pose 0 0 0 1000 0 500 1000 1000 500 0 1000 0
+  pose 0 0 0 1000 0 0 1000 1000 0 0 1000 0
+MODEL
+puts "model=#{flag.poses.length} poses, #{flag.poses[1].vertices.inspect}"
+shown = lambda do |clip, time, once|
+  screen.start
+  screen.model(flag, 1, 0, 0, clip: clip, time: time, once: once)
+  first = flag.poses[0].id
+  screen.list[0] == SpinTop::Screen::BLEND ? "#{screen.list[1] - first}>#{screen.list[2] - first} #{screen.list[3]} x=#{screen.list[4]}" : "#{screen.list[1] - first} x=#{screen.list[2]}"
+end
+puts "blend=#{shown.call(:wave, 0.25, false)} / #{shown.call(:wave, 1.75, false)} / #{shown.call(:wave, 1.75, true)} / #{shown.call(:still, 9.0, false)} / #{shown.call(nil, 1.0, false)}"
+begin
+  flag.clip(:fly)
+rescue ArgumentError => e
+  puts "clip_error=#{e.message}"
+end
+begin
+  SpinTop::Model.new("color ffffff")
+rescue ArgumentError => e
+  puts "model_error=#{e.message}"
+end
+
+# Boxes
+walls = [SpinTop::Box.new(0, -1, 0, 20, 1, 20), SpinTop::Box.new(3, 0, 0, 0.1, 4, 4)]
+hero_box = SpinTop::Box.new(0, 0, 0, 1, 1, 1)
+places = [[0, -0.5, 0], [1, -0.5, 1], [50, 0, 0.5], [-1, 1, 0]].map do |dx, dy, dz|
+  hero_box.move(dx, dy, dz, walls)
+  [hero_box.x.round(3), hero_box.y.round(3), hero_box.z.round(3), hero_box.hit_x, hero_box.hit_y, hero_box.hit_z]
+end
+puts "moves=#{places.inspect}"
+puts "touches=#{hero_box.touches?(SpinTop::Box.new(1.45, 1, 1.5, 1, 1, 1))} #{hero_box.touches?(SpinTop::Box.new(hero_box.x + 1, 1, 1.5, 1, 1, 1))}"
+stuck = SpinTop::Box.new(3, 0, 0, 1, 1, 1)
+stuck.move(-2, 0, 0, walls)
+puts "out=#{stuck.x}"
+
 # Sounds
 SpinTop::Sound.new(:square, from: 440, ms: 60).play
 SpinTop::Sound.new(:noise, from: 100, to: 50, ms: 30, volume: 10).play(delay: 5)

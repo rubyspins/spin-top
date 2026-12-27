@@ -65,6 +65,44 @@ module SpinTop
                Numeric cx, Numeric cy, Numeric cz, Numeric dx, Numeric dy, Numeric dz, Integer color) -> Mesh
     def box: (Numeric x, Numeric y, Numeric z, Numeric width, Numeric height, Numeric depth, Integer color) -> Mesh
     def ball: (Numeric x, Numeric y, Numeric z, Numeric radius, Integer color, ?rings: Integer) -> Mesh
+    def height_at: (Numeric x, Numeric z, ?below: Numeric) -> Float?
+    def corner: (Integer x, Integer y, Integer z, Integer color) -> void
+  end
+
+  class Model
+    class Clip
+      attr_reader name: String
+      attr_reader first: Integer
+      attr_reader steps: Integer
+      attr_reader ms: Integer
+
+      def initialize: (String name, Integer first, Integer steps, Integer ms) -> void
+      def at: (Numeric seconds, bool once) -> Integer
+    end
+
+    attr_reader poses: Array[Mesh]
+    attr_reader clips: Array[Clip]
+
+    def initialize: (String text) -> void
+    def clip: (Symbol name) -> Clip
+  end
+
+  class Box
+    SKIN: Float
+
+    attr_accessor x: Float
+    attr_accessor y: Float
+    attr_accessor z: Float
+    attr_reader width: Float
+    attr_reader height: Float
+    attr_reader depth: Float
+    attr_reader hit_x: Integer
+    attr_reader hit_y: Integer
+    attr_reader hit_z: Integer
+
+    def initialize: (Numeric x, Numeric y, Numeric z, Numeric width, Numeric height, Numeric depth) -> void
+    def touches?: (Box other) -> bool
+    def move: (Numeric dx, Numeric dy, Numeric dz, Array[Box] walls) -> void
   end
 
   class Sound
@@ -81,6 +119,7 @@ module SpinTop
     SPRITE: Integer
     CAMERA: Integer
     MESH: Integer
+    BLEND: Integer
     FLIP_X: Integer
     FLIP_Y: Integer
     WHITE: Integer
@@ -100,6 +139,8 @@ module SpinTop
     def centered: (String text, Numeric y, ?Integer color, ?scale: Integer) -> void
     def camera: (Numeric x, Numeric y, Numeric z, Numeric target_x, Numeric target_y, Numeric target_z, ?angle: Integer) -> void
     def mesh: (Mesh mesh, Numeric x, Numeric y, Numeric z, ?turn_x: Numeric, ?turn_y: Numeric, ?turn_z: Numeric, ?scale: Numeric) -> void
+    def model: (Model model, Numeric x, Numeric y, Numeric z, ?clip: Symbol?, ?time: Numeric, ?once: bool,
+                ?turn_x: Numeric, ?turn_y: Numeric, ?turn_z: Numeric, ?scale: Numeric) -> void
     def checksum: () -> Integer
   end
 

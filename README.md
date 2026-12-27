@@ -55,12 +55,26 @@ Builds go to `build/spin-top/`. `SDL3_SOURCE` is an unpacked [SDL3 source releas
 - `Screen`: `clear`, `pixel`, `rect`, `sprite`, `text`, `centered`.
 - `Sprite`: pixel art written as text.
 - `Sound`: square, triangle and noise tones.
-- `Mesh` and `Screen#camera`: colored low-poly 3D under one light. Experimental.
+- `Mesh`, `Model` and `Screen#camera`: colored low-poly 3D under one light. Experimental.
+- `Box`: collisions. `move` slides along the walls and never passes through one; `touches?` is for coins and the like. `Mesh#height_at` is the ground of a slope.
 - `Loop`: plays a game without a window, for tests on CRuby or Spinel.
 
 [sig/spin_top.rbs](sig/spin_top.rbs) has every method.
 
-Not yet: image, music and model files, 3D animation, collisions, physics, scenes, saved games.
+Not yet: image and music files, physics, scenes, saved games.
+
+## Models
+
+`spin-top model hare.glb` writes the model as Ruby, `hare.rb`, so a game carries it inside on every platform.
+
+```ruby
+require_relative "hare"
+
+screen.camera(0, 2, 5, 0, 0.5, 0)
+screen.model(HARE, 0, 0, 0, clip: :run, time: seconds)
+```
+
+It reads `.obj`, `.gltf` and `.glb`: triangles, plain colors, and animations of parts and skins. Animations become 12 poses a second, blended as they play. Pictures and morph targets are left out.
 
 ## Kolobok
 
@@ -69,6 +83,8 @@ Not yet: image, music and model files, 3D animation, collisions, physics, scenes
 ```sh
 spin-top run examples/kolobok.rb
 ```
+
+[examples/meadow.rb](examples/meadow.rb) is 3D: a hare runs over hills, climbs and collects carrots.
 
 ## Speed
 
@@ -79,6 +95,7 @@ A frame that moves 1,000 objects and writes them to the draw list takes 0.034 ms
 - `Integer` has 32 bits on the web and 64 elsewhere.
 - The Switch build has not run on a console yet, and the Android build only in an emulator. Both need a Spinel newer than 2026.12.22.1, whose runtime does not compile for them.
 - A real iPhone needs an app signed with Apple's tools, which `spin-top ios` does not do.
+- On a Mac, keep the window of the Android emulator in front. Behind others, macOS slows it to a few frames a second.
 - The iOS simulator loses triangles that reach far outside the screen. Make a floor of tiles.
 - On CRuby a game runs only without a window.
 

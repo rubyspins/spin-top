@@ -12,6 +12,7 @@ module SpinTop
     SPRITE = 3 # id, x, y, flip, tint, scale
     CAMERA = 4 # x, y, z, target x, y, z in thousandths, and the angle of view in degrees
     MESH = 5   # id, x, y, z, turns about x, y, z, and scale, all in thousandths
+    BLEND = 6  # id, the id of the mesh it turns into, how far in thousandths, and then as in MESH
 
     FLIP_X = 1
     FLIP_Y = 2
@@ -84,9 +85,25 @@ module SpinTop
     def mesh(mesh, x, y, z, turn_x: 0.0, turn_y: 0.0, turn_z: 0.0, scale: 1.0)
       add(MESH)
       add(mesh.id)
-      place(x, y, z)
-      place(turn_x, turn_y, turn_z)
-      add((scale * 1000).round)
+      stand(x, y, z, turn_x, turn_y, turn_z, scale)
+    end
+
+    # A model as it is after so many seconds of a clip, which starts again at its end, or stays there with once.
+    # Without a clip it is the first pose.
+    def model(model, x, y, z, clip: nil, time: 0.0, once: false, turn_x: 0.0, turn_y: 0.0, turn_z: 0.0, scale: 1.0)
+      if clip.nil?
+        mesh(model.poses[0], x, y, z, turn_x: turn_x, turn_y: turn_y, turn_z: turn_z, scale: scale)
+        return
+      end
+
+      moving = model.clip(clip)
+      now = moving.at(time, once)
+      pose = moving.first + now / 1000
+      add(BLEND)
+      add(model.poses[pose].id)
+      add(model.poses[now % 1000 == 0 ? pose : pose + 1].id)
+      add(now % 1000)
+      stand(x, y, z, turn_x, turn_y, turn_z, scale)
     end
 
     # One number for the whole frame, the same on every platform.
@@ -101,6 +118,12 @@ module SpinTop
     end
 
     private
+
+    def stand(x, y, z, turn_x, turn_y, turn_z, scale)
+      place(x, y, z)
+      place(turn_x, turn_y, turn_z)
+      add((scale * 1000).round)
+    end
 
     def place(x, y, z)
       add((x * 1000).round)

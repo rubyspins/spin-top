@@ -7,7 +7,7 @@ Gem::Specification.new do |spec|
   spec.version = SpinTop::VERSION
   spec.authors = ["Ruby Spins"]
   spec.summary = "A toy box for making games in Ruby."
-  spec.description = "Write a 2D game in Ruby, and compile it with Spinel for the desktop, the web, phones and Nintendo Switch homebrew."
+  spec.description = "Write a 2D or low-poly 3D game in Ruby, and compile it with Spinel for the desktop, the web, phones and Nintendo Switch homebrew."
   spec.license = "MIT"
   spec.homepage = "https://github.com/rubyspins/spin-top"
   spec.metadata = {"changelog_uri" => "https://github.com/rubyspins/spin-top/blob/main/CHANGELOG.md",
@@ -21,7 +21,7 @@ Gem::Specification.new do |spec|
     "README.md",
     "CHANGELOG.md",
     "exe/spin-top",
-    *Dir.glob("{examples,native,tool,web}/**/*.{rb,c,h,html}", base: __dir__).sort,
+    *Dir.glob("{examples,native,tool,web}/**/*.{rb,c,h,html,glb}", base: __dir__).sort,
     "spin.toml",
     "spin-top.rb",
     "spin_top.rb",

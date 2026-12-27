@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "optparse"
+require_relative "android"
 require_relative "desktop"
 require_relative "ios"
 require_relative "switch"
@@ -19,8 +20,10 @@ module SpinTopTool
         web      build a web page
         switch   build a homebrew program for Nintendo Switch
         ios      build an app for the iOS simulator
+        android  build an APK for Android phones
     TEXT
-    TARGETS = { "run" => Desktop, "build" => Desktop, "web" => Web, "switch" => Switch, "ios" => Ios }.freeze
+    TARGETS = { "run" => Desktop, "build" => Desktop, "web" => Web, "switch" => Switch, "ios" => Ios,
+                "android" => Android }.freeze
 
     def initialize(out: $stdout, err: $stderr)
       @out = out

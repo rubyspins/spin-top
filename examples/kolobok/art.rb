@@ -156,8 +156,22 @@ module Kolobok
                         .box(0, -0.34, 0.93, 0.44, 0.07, 0.1, 0x2A1608)
                         .box(-0.24, -0.29, 0.92, 0.07, 0.12, 0.1, 0x2A1608)
                         .box(0.24, -0.29, 0.92, 0.07, 0.12, 0.1, 0x2A1608)
-    GROUND = SpinTop::Mesh.new.quad(-30, 0, 6, 30, 0, 6, 30, 0, -30, -30, 0, -30, 0x3E8F4C)
-    PATH = SpinTop::Mesh.new.quad(-30, 0.01, 1.4, 30, 0.01, 1.4, 30, 0.01, -1.2, -30, 0.01, -1.2, 0xB98B56)
+
+    # Flat land in tiles: the iOS simulator loses triangles that reach far outside the screen.
+    def self.land(height, front, depth, rows, color)
+      mesh = SpinTop::Mesh.new
+      rows.times do |row|
+        z = front - row * depth
+        10.times do |column|
+          x = column * 6 - 30
+          mesh.quad(x, height, z, x + 6, height, z, x + 6, height, z - depth, x, height, z - depth, color)
+        end
+      end
+      mesh
+    end
+
+    GROUND = land(0, 6, 6, 6, 0x3E8F4C)
+    PATH = land(0.01, 1.4, 2.6, 1, 0xB98B56)
 
     # A fir: three pyramids on a trunk.
     def self.fir

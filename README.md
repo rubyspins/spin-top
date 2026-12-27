@@ -77,7 +77,7 @@ A frame that moves 1,000 objects and writes them to the draw list takes 0.034 ms
 ## Limits
 
 - `Integer` has 32 bits on the web and 64 elsewhere.
-- The Switch and Android builds have not run on a device yet. Both need a Spinel newer than 2026.12.22.1, whose runtime does not compile for them.
+- The Switch build has not run on a console yet, and the Android build only in an emulator. Both need a Spinel newer than 2026.12.22.1, whose runtime does not compile for them.
 - A real iPhone needs an app signed with Apple's tools, which `spin-top ios` does not do.
 - The iOS simulator loses triangles that reach far outside the screen. Make a floor of tiles.
 - On CRuby a game runs only without a window.

@@ -46,7 +46,9 @@ module SpinTopTool
     def platform_jar = File.join(part("platforms"), "android.jar")
 
     def cc = [Dir[File.join(ndk, "toolchains/llvm/prebuilt/*/bin/clang")].first, "--target=aarch64-linux-android#{OLDEST}"]
-    def flags = ["-w", "-O2", "-fPIC", "-Dmain=SDL_main", "-I#{sdl.include}"]
+
+    # Java refuses to be called from a stack that is not its thread's, so Spinel must not make its own.
+    def flags = ["-w", "-O2", "-fPIC", "-Dmain=SDL_main", "-DSP_MAIN_STACK_IN_PLACE", "-I#{sdl.include}"]
 
     # Android has no crypt, which a part of the runtime wants: --start-lib links only the parts a game uses.
     def link(made)

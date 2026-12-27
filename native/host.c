@@ -4,6 +4,9 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
+#ifdef __ANDROID__
+#include <unistd.h>
+#endif
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -269,7 +272,9 @@ void st_run(void (*ruby)(int, int, int))
     while (running) frame();
     SDL_Quit();
 #ifdef SDL_PLATFORM_ANDROID
-    exit(0); /* Android keeps the process, and would start the next game with what is left of this one */
+    /* Android keeps the process, and would start the next game with what is left of this one. Its own threads
+       still draw, and abort when exit takes their things away. */
+    _exit(0);
 #endif
 #endif
 }

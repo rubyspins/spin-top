@@ -1,7 +1,24 @@
 # frozen_string_literal: true
 
 require_relative "spin_top/version"
+require_relative "spin_top/input"
+require_relative "spin_top/sprite"
+require_relative "spin_top/font"
+require_relative "spin_top/mesh"
+require_relative "spin_top/model"
+require_relative "spin_top/box"
+require_relative "spin_top/sound"
+require_relative "spin_top/screen"
+require_relative "spin_top/game"
+require_relative "spin_top/loop"
+# The spin-top command defines SPIN_TOP_NATIVE. Without it there is no window, and no need for SDL.
+if defined?(SPIN_TOP_NATIVE)
+  require_relative "spin_top/native_host"
+else
+  require_relative "spin_top/no_host"
+end
 
+# A toy box for making games in Ruby.
 module SpinTop
   @init_count = (@init_count || 0) + 1
 
@@ -9,28 +26,9 @@ module SpinTop
     @init_count
   end
 
-  # Format a trimmed label with an exclamation mark.
-  # Raises ArgumentError when the input is nil or blank.
-  def self.label(name)
-    raise ArgumentError, "name must be a non-empty String" unless name.is_a?(String)
-
-    trimmed = name.strip
-    raise ArgumentError, "name must not be blank" if trimmed.empty?
-
-    trimmed.upcase + "!"
-  end
-
-  # Join non-empty tokens with a separator while preserving Unicode characters.
-  def self.join_tags(tags, separator = " · ")
-    raise ArgumentError, "tags must be an Array" unless tags.is_a?(Array)
-
-    cleaned = []
-    tags.each do |tag|
-      next if tag.nil?
-
-      text = tag.to_s.strip
-      cleaned << text unless text.empty?
-    end
-    cleaned.join(separator)
+  # Opens a window and plays the game until the window closes. In a browser it returns at once,
+  # and the page goes on calling the game.
+  def self.run(game, title: "SpinTop", width: 224, height: 288)
+    Host.run(Loop.new(game, width, height), title)
   end
 end

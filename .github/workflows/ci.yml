@@ -44,6 +44,9 @@ jobs:
       - name: Run CRuby, RubyGems, Bundler, and Spinel parity verification
         run: |
           [ ! -x ./bin/compat-report-test ] || ./bin/compat-report-test
+          ruby tool_test/all.rb
+          ruby -Ilib test/kolobok_test.rb | diff - test/kolobok_test.expected
+          ruby -Ilib test/meadow_test.rb | diff - test/meadow_test.expected
           ./bin/verify --index
 
   upstream-master:

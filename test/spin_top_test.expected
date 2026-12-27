@@ -1,9 +1,30 @@
 version=0.1.0
 init_count=1
-ascii=RUBY!
-trimmed=SPINEL!
-unicode=ルビー RUBY!
-tags=ruby · ルビー · native
-empty_tags=
-blank_error=name must not be blank
-nil_error=name must be a non-empty String
+left=true right=false a=true left_pressed=false
+button_error=No such button: select
+sprite=2x3 [16711680, -1, 16711680, 255, -1, 255]
+registered=true
+palette_error=No color for "X" in the palette
+empty_error=A sprite needs at least one pixel
+glyph=18 small=true
+no_glyph=true true
+whole=[2, 1, -2, 3, 4, 5, 3, 49, 7, 8, 0, 16777215, 1]
+list=[1, 1056816, 2, 1, -2, 3, 4, 5, 3, 7, 8, 1, 16777215, 2] size=15
+text=14 x=10 next_x=22
+centered=100
+camera=[4, 0, 1500, 4000, 0, 0, 0, 50]
+grown=12000 checksum=9466263
+box=36 first=[-500, -1000, 1500, 16777215]
+ball=192 sum=9314311
+height=0.25 roof=5.0 beside=true
+model=3 poses, [0, 0, 0, 16711680, 1000, 0, 500, 16711680, 1000, 1000, 500, 16711680, 0, 0, 0, 65280, 1000, 1000, 500, 65280, 0, 1000, 0, 65280]
+blend=0>1 500 x=1000 / 1>2 500 x=1000 / 2>2 0 x=1000 / 2>2 0 x=1000 / 0 x=1000
+clip_error=No such clip: fly
+model_error=A model needs at least one pose
+moves=[[0.0, 0.0, 0.0, 0, -1, 0], [1.0, 0.0, 1.0, 0, -1, 0], [2.45, 0.0, 1.5, 1, 0, 0], [1.45, 1.0, 1.5, 0, 0, 0]]
+touches=true false
+out=1.0
+sounds=[0, 440, 440, 60, 30, 0, 2, 100, 50, 30, 10, 5]
+wave_error=No such wave: sine
+walker=3 jumps=1 drawn_at=3 size=8
+run_error=This program has no window: build it with the spin-top command

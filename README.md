@@ -36,6 +36,11 @@ SpinTop.run(Hello.new, title: "Hello", width: 160, height: 120)
 
 ## Build
 
+```sh
+gem install spin-top
+spin-top run hello.rb
+```
+
 Set `SPINEL_ROOT` to a built Spinel checkout, or have `spinel` on `PATH`.
 
 | Command | Makes | Also needs |
@@ -76,7 +81,7 @@ screen.model(HARE, 0, 0, 0, clip: :run, time: seconds)
 
 It reads `.obj`, `.gltf` and `.glb`: triangles, plain colors, and animations of parts and skins. Animations become 12 poses a second, blended as they play. Pictures and morph targets are left out.
 
-## Kolobok
+## Examples
 
 [examples/kolobok.rb](examples/kolobok.rb) is a maze chase. Kolobok, the round bun of the fairy tale, eats the crumbs while Hare, Wolf, Bear and Fox hunt him.
 

@@ -70,6 +70,10 @@ Not yet: image, music and model files, 3D animation, collisions, physics, scenes
 spin-top run examples/kolobok.rb
 ```
 
+## Speed
+
+A frame that moves 1,000 objects and writes them to the draw list takes 0.034 ms of Ruby compiled by Spinel, next to 0.031 ms in Go, 0.013 in Rust, 0.057 in LuaJIT and 1.3 in Python. See [bench](bench/README.md).
+
 ## Limits
 
 - `Integer` has 32 bits on the web and 64 elsewhere.

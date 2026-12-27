@@ -93,11 +93,11 @@ module SpinTop
     def initialize: (Integer width, Integer height) -> void
     def start: () -> void
     def clear: (Integer color) -> void
-    def rect: (Integer x, Integer y, Integer width, Integer height, Integer color) -> void
-    def pixel: (Integer x, Integer y, Integer color) -> void
-    def sprite: (Sprite sprite, Integer x, Integer y, ?flip_x: bool, ?flip_y: bool, ?tint: Integer, ?scale: Integer) -> void
-    def text: (String text, Integer x, Integer y, ?Integer color, ?scale: Integer) -> void
-    def centered: (String text, Integer y, ?Integer color, ?scale: Integer) -> void
+    def rect: (Numeric x, Numeric y, Numeric width, Numeric height, Integer color) -> void
+    def pixel: (Numeric x, Numeric y, Integer color) -> void
+    def sprite: (Sprite sprite, Numeric x, Numeric y, ?flip_x: bool, ?flip_y: bool, ?tint: Integer, ?scale: Integer) -> void
+    def text: (String text, Numeric x, Numeric y, ?Integer color, ?scale: Integer) -> void
+    def centered: (String text, Numeric y, ?Integer color, ?scale: Integer) -> void
     def camera: (Numeric x, Numeric y, Numeric z, Numeric target_x, Numeric target_y, Numeric target_z, ?angle: Integer) -> void
     def mesh: (Mesh mesh, Numeric x, Numeric y, Numeric z, ?turn_x: Numeric, ?turn_y: Numeric, ?turn_z: Numeric, ?scale: Numeric) -> void
     def checksum: () -> Integer

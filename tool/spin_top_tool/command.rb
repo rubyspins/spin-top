@@ -38,7 +38,7 @@ module SpinTopTool
       return usage unless target && program
 
       output = target.new(program).build
-      return system(@env, output) ? 0 : 1 if name == "run"
+      return system(@env, [output, output]) ? 0 : 1 if name == "run"
 
       @out.puts output
       0

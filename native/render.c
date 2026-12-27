@@ -399,9 +399,12 @@ int st_render_save(const char *path, int width, int height)
         for (int y = 0; y < height; y++) memcpy(flipped + y * width, pixels + (height - 1 - y) * width, (size_t)width * 4);
         SDL_Surface *surface = SDL_CreateSurfaceFrom(width, height, SDL_PIXELFORMAT_RGBA32, flipped, width * 4);
         if (surface) {
-            SDL_SaveBMP(surface, path);
+#ifdef SPIN_TOP_SDL2
+            saved = SDL_SaveBMP(surface, path) == 0;
+#else
+            saved = SDL_SaveBMP(surface, path);
+#endif
             SDL_DestroySurface(surface);
-            saved = 1;
         }
     }
     free(pixels);

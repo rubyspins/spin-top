@@ -14,6 +14,7 @@ module SpinTopTool
     def output = File.join(directory, "#{name.capitalize}.app")
 
     def build
+      refuse_spaces
       library
       FileUtils.mkdir_p(output)
       File.write(File.join(output, "Info.plist"), information)
@@ -22,7 +23,7 @@ module SpinTopTool
 
     private
 
-    def sdl = @sdl ||= Sdl.new(File.join(parent, "sdl"))
+    def sdl = @sdl ||= Sdl.new(parent)
 
     def library
       sdl.library("libSDL3.a", "-DCMAKE_SYSTEM_NAME=iOS", "-DCMAKE_OSX_SYSROOT=#{SDK}", "-DCMAKE_OSX_ARCHITECTURES=arm64",

@@ -8,6 +8,7 @@ palette_error=No color for "X" in the palette
 empty_error=A sprite needs at least one pixel
 glyph=18 small=true
 no_glyph=true true
+whole=[2, 1, -2, 3, 4, 5, 3, 49, 7, 8, 0, 16777215, 1]
 list=[1, 1056816, 2, 1, -2, 3, 4, 5, 3, 7, 8, 1, 16777215, 2] size=15
 text=14 x=10 next_x=22
 centered=100

@@ -36,12 +36,13 @@ module SpinTop
       add(color)
     end
 
+    # Places and sizes are whole pixels: a fraction is dropped.
     def rect(x, y, width, height, color)
       add(RECT)
-      add(x)
-      add(y)
-      add(width)
-      add(height)
+      add(x.floor)
+      add(y.floor)
+      add(width.floor)
+      add(height.floor)
       add(color)
     end
 
@@ -51,8 +52,8 @@ module SpinTop
     def sprite(sprite, x, y, flip_x: false, flip_y: false, tint: WHITE, scale: 1)
       add(SPRITE)
       add(sprite.id)
-      add(x)
-      add(y)
+      add(x.floor)
+      add(y.floor)
       add((flip_x ? FLIP_X : 0) + (flip_y ? FLIP_Y : 0))
       add(tint)
       add(scale)

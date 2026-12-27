@@ -36,6 +36,10 @@ puts "no_glyph=#{SpinTop::Font.sprite(32).id == SpinTop::Font::BLANK.id} #{SpinT
 
 # Screen
 screen = SpinTop::Screen.new(224, 288)
+screen.rect(1.5, -1.5, 3.9, 4, 5)
+screen.sprite(hero, 7.25, 8.75)
+puts "whole=#{screen.list[0, 13].inspect}"
+screen.start
 screen.clear(0x102030)
 screen.rect(1, -2, 3, 4, 5)
 screen.sprite(hero, 7, 8, flip_x: true, scale: 2)

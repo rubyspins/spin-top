@@ -14,6 +14,7 @@ module SpinTopTool
     def output = File.join(directory, "#{name}.apk")
 
     def build
+      refuse_spaces
       library
       super
       pack
@@ -22,7 +23,7 @@ module SpinTopTool
 
     private
 
-    def sdl = @sdl ||= Sdl.new(File.join(parent, "sdl"))
+    def sdl = @sdl ||= Sdl.new(parent)
 
     def library
       sdl.library("libSDL3.so", "-DCMAKE_TOOLCHAIN_FILE=#{ndk}/build/cmake/android.toolchain.cmake", "-DANDROID_ABI=#{ABI}",
@@ -76,7 +77,7 @@ module SpinTopTool
 
     # SDL's half of an app, in Java.
     def classes
-      folder = File.join(parent, "java")
+      folder = File.join(sdl.directory, "java")
       path = File.join(folder, "classes.dex")
       return path if File.file?(path)
 
@@ -102,7 +103,7 @@ module SpinTopTool
     def description
       <<~XML
         <?xml version="1.0" encoding="utf-8"?>
-        <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="spintop.#{name}"
+        <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="spintop.game_#{name}"
             android:versionCode="1" android:versionName="0.1.0">
           <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
           <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>

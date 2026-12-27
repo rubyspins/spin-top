@@ -9,7 +9,7 @@
 #include <emscripten.h>
 #endif
 
-enum { RATE = 60, MOST_STEPS = 5 };
+enum { RATE = 60, MOST_STEPS = 5, WARM = 5 };
 
 static SDL_Window *window;
 static int width, height;
@@ -168,7 +168,7 @@ static void finish(void)
     SDL_GetWindowSizeInPixels(window, &w, &h);
     if (shot && !st_render_save(shot, w, h)) fprintf(stderr, "spin-top: %s was not saved\n", shot);
     if (getenv("SPIN_TOP_STATS"))
-        fprintf(stderr, "spin-top: %d frames, %.2f ms on average, %.2f ms at most\n", frames, total * 1000 / frames, slowest * 1000);
+        fprintf(stderr, "spin-top: %d frames, %.2f ms on average, %.2f ms at most\n", frames, total * 1000 / SDL_max(frames - WARM, 1), slowest * 1000);
     running = 0;
 }
 
@@ -190,7 +190,7 @@ static void frame(void)
     st_audio_mix();
     frames++;
     /* The first frames make textures and shaders. */
-    if (frames > 5) {
+    if (frames > WARM) {
         total += took;
         slowest = SDL_max(slowest, took);
     }
@@ -268,5 +268,8 @@ void st_run(void (*ruby)(int, int, int))
 #else
     while (running) frame();
     SDL_Quit();
+#ifdef SDL_PLATFORM_ANDROID
+    exit(0); /* Android keeps the process, and would start the next game with what is left of this one */
+#endif
 #endif
 }

@@ -1,19 +1,19 @@
 # frozen_string_literal: true
 
-require "fileutils"
+require "digest"
 require_relative "shell"
 
 module SpinTopTool
-  # SDL3 built from its source, for phones: nothing installs it for them.
+  # SDL3 built from its source, for phones: nothing installs it for them. Each source has a folder of its own in the directory.
   class Sdl
-    attr_reader :source
+    attr_reader :source, :directory
 
     def initialize(directory, source: ENV["SDL3_SOURCE"])
       raise Error, "Set SDL3_SOURCE to the source of SDL3, from https://github.com/libsdl-org/SDL/releases" unless source
       raise Error, "No SDL3 source in #{source}" unless File.file?(File.join(source, "include/SDL3/SDL.h"))
 
-      @directory = directory
       @source = File.expand_path(source)
+      @directory = File.join(directory, "sdl-#{Digest::SHA256.hexdigest(@source)[0, 8]}")
     end
 
     def include = File.join(source, "include")

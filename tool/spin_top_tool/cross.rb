@@ -12,6 +12,7 @@ module SpinTopTool
   # A platform says what its compiler is (cc), its flags, and the rules that link the objects (link).
   class Cross < Target
     def build
+      refuse_spaces
       FileUtils.mkdir_p([objects, kept])
       lines = BuildLines.new(Shell.read(@spinel.binary, "--cc=#{compiler}", *@spinel.flags, @program, "--print-build"))
       Shell.run(@spinel.binary, "--cc=#{compiler}", *@spinel.flags, @program, "-c", "--no-line-map", "-o", source)
@@ -21,6 +22,12 @@ module SpinTopTool
     end
 
     private
+
+    # make cannot take them in the name of a file.
+    def refuse_spaces
+      path = [directory, @program, @spinel.root, ROOT].find { |name| name.include?(" ") }
+      raise Error, "This build cannot take a path with a space: #{path}" if path
+    end
 
     def source = File.join(directory, "game.c")
     def makefile = File.join(directory, "Makefile")
@@ -59,6 +66,7 @@ module SpinTopTool
       words = [*lines.flags, "-I#{@spinel.root}/lib/regexp/shim", *lines.includes.map { |path| "-I#{path}" }, *flags].shelljoin
       made = made(lines, words)
       <<~MAKE
+        .DELETE_ON_ERROR:
         CC = #{cc.shelljoin}
         #{link(made).chomp}
         #{made.map { |file, object| "#{object}: #{file}\n\t$(CC) #{words} -c $< -o $@" }.join("\n")}

@@ -49,4 +49,31 @@ class CrossTest < Minitest::Test
       assert_equal 2, count.call
     end
   end
+
+  # A link rule may have a second step, such as signing.
+  class Signed < Toaster
+    def link(made) = "toast: #{made.values.join(" ")}\n\tcat $^ > $@\n\ttest -f #{File.join(@spinel.root, "signature")}\n"
+  end
+
+  def test_leaves_nothing_behind_when_the_last_step_fails
+    with_toaster do |root, _|
+      game = File.expand_path("../examples/hello.rb", __dir__)
+      folder = File.join(root, "build/signed/hello")
+      FileUtils.mkdir_p(folder)
+      FileUtils.touch(File.join(folder, "game.c"))
+      signed = -> { Signed.new(game, spinel: SpinTopTool::Spinel.new(root: root), build: File.join(root, "build")).build }
+      2.times { assert_raises(SpinTopTool::Error) { signed.call } }
+      FileUtils.touch(File.join(root, "signature"))
+      assert_path_exists signed.call
+    end
+  end
+
+  def test_refuses_a_path_with_a_space
+    with_spinel do |root|
+      game = File.expand_path("../examples/hello.rb", __dir__)
+      toaster = Toaster.new(game, spinel: SpinTopTool::Spinel.new(root: root), build: File.join(root, "my games"))
+      error = assert_raises(SpinTopTool::Error) { toaster.build }
+      assert_includes error.message, "path with a space"
+    end
+  end
 end

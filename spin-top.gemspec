@@ -5,10 +5,14 @@ require_relative "lib/spin_top/version"
 Gem::Specification.new do |spec|
   spec.name = "spin-top"
   spec.version = SpinTop::VERSION
-  spec.authors = ["Library Maintainers"]
-  spec.summary = "Minimal CRuby and Spinel compatible Ruby library (spin-top)."
-  spec.description = "Dependency-free Ruby library verified on both CRuby and Spinel."
+  spec.authors = ["Ruby Spins"]
+  spec.summary = "A toy box for making games in Ruby."
+  spec.description = "Write a 2D game in Ruby, and compile it with Spinel for the desktop, the web, phones and Nintendo Switch homebrew."
   spec.license = "MIT"
+  spec.homepage = "https://github.com/rubyspins/spin-top"
+  spec.metadata = {"changelog_uri" => "https://github.com/rubyspins/spin-top/blob/main/CHANGELOG.md",
+                   "source_code_uri" => "https://github.com/rubyspins/spin-top",
+                   "rubygems_mfa_required" => "true"}
   spec.required_ruby_version = ">= 3.2"
 
   # Explicit file list works before the first git commit and ships both require spellings.

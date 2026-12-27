@@ -220,14 +220,14 @@ def consumer_script(require_spelling, const_name)
   <<~RUBY
     require "#{require_spelling}"
     puts "version=\#{#{const_name}::VERSION}"
-    puts "ascii=\#{#{const_name}.label("ruby")}"
-    puts "unicode=\#{#{const_name}.label("ルビー ruby")}"
-    puts "tags=\#{#{const_name}.join_tags(["ruby", "", "ルビー", nil, "native"])}"
+    screen = #{const_name}::Screen.new(64, 64)
+    screen.clear(0x102030)
+    screen.centered("Ruby", 8)
+    puts "screen=\#{screen.size} \#{screen.checksum}"
     begin
-      #{const_name}.label("   ")
-      puts "blank_error=missed"
-    rescue ArgumentError => e
-      puts "blank_error=\#{e.message}"
+      #{const_name}.run(#{const_name}::Game.new)
+    rescue RuntimeError => e
+      puts "run_error=\#{e.message}"
     end
   RUBY
 end

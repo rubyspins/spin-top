@@ -2,6 +2,7 @@
 
 require "optparse"
 require_relative "desktop"
+require_relative "ios"
 require_relative "switch"
 require_relative "web"
 
@@ -17,8 +18,9 @@ module SpinTopTool
         build    build the game for this computer
         web      build a web page
         switch   build a homebrew program for Nintendo Switch
+        ios      build an app for the iOS simulator
     TEXT
-    TARGETS = { "run" => Desktop, "build" => Desktop, "web" => Web, "switch" => Switch }.freeze
+    TARGETS = { "run" => Desktop, "build" => Desktop, "web" => Web, "switch" => Switch, "ios" => Ios }.freeze
 
     def initialize(out: $stdout, err: $stderr)
       @out = out

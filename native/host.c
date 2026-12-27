@@ -211,6 +211,9 @@ static SDL_Window *open_window(const char *title)
 #ifdef SDL_WINDOW_FILL_DOCUMENT
     flags |= SDL_WINDOW_FILL_DOCUMENT; /* only the web has it */
 #endif
+#if defined(SDL_PLATFORM_IOS) || defined(SDL_PLATFORM_ANDROID)
+    flags |= SDL_WINDOW_FULLSCREEN; /* hides the clock and the battery */
+#endif
 #ifdef SPIN_TOP_SDL2
     return SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width * 3, height * 3, flags);
 #else

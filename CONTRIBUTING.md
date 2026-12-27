@@ -1,26 +1,13 @@
 # Contributing
 
-## First contribution walkthrough
+You need Ruby 3.2 or newer, the `rbs` gem, and the Spinel in `.spinel-version`.
 
-1. Install Ruby (>= 3.2), Bundler, and Spinel (`spin` and `spinel` on `PATH`).
-2. Edit `lib/spin_top.rb` and add test cases in `test/spin_top_test.rb` (and update `test/spin_top_test.expected` intentionally after checking CRuby output).
-3. Run `./bin/verify`. Both CRuby (isolated gem + Bundler) and Spinel (`spin test` + sibling native consumer) must match byte for byte.
-4. Keep CRuby-only test dependencies outside `test/*.rb` so `spin test` stays self-contained.
+```sh
+bin/verify --spinel-root /path/to/spinel   # the library on CRuby and Spinel, the gem, the signatures
+ruby tool_test/all.rb                      # the spin-top command
+ruby -Ilib test/kolobok_test.rb | diff - test/kolobok_test.expected
+```
 
-## Testing index resolution locally
-
-Run `./bin/verify --index` to add the disposable Git index check. It exercises
-exact and compatible versions, transitive pins, replay from a lock and stale
-cache recovery. It also checks diagnostics for a missing loader, a missing
-dependency and a manifest version that differs from the index entry.
-
-The index check starts with an empty home and allows Git's local file transport
-only. It creates and removes synthetic repositories as part of the run.
-
-## Reporting Spinel differences
-
-If a small pure-Ruby example behaves differently on CRuby vs Spinel:
-
-1. Check [Spinel's current limitations](https://github.com/matz/spinel/blob/master/docs/limitations.md) first.
-2. Reduce the issue to one self-contained file using synthetic data.
-3. Include exact versions (`ruby --version`, `spinel --version`, `uname -sm`, `cc --version`) and follow [upstream contribution guidance](https://github.com/matz/spinel/blob/master/CONTRIBUTING.md) for compiler bugs.
+- `lib/` is Ruby that both CRuby and Spinel run. A game fills one list of numbers for each frame, and `native/render.c` draws it.
+- `native/` is the window, sound and OpenGL. The `spin-top` command compiles it, so the tests need no SDL.
+- `SPIN_TOP_FRAMES`, `SPIN_TOP_SHOT` and `SPIN_TOP_STATS` end a game after some frames, save the last one as a BMP file, and print frame times.

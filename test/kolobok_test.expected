@@ -4,3 +4,5 @@ honey=2 again=0 left=176
 alone: won=true score=1930 lives=3 steps=2308
 still: lost=true steps=2106
 hunt: in_trees=0 out=[true, true, true, true] beat=1 caught=1 score=2130 left=0
+scenes=title ready play caught ready play caught ready play caught lost
+score=450 pictures=4515106

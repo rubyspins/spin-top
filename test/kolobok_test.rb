@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "spin_top"
-require_relative "../examples/kolobok/world"
+require_relative "../examples/kolobok/game"
 
 # The maze
 maze = Kolobok::Maze.new
@@ -87,3 +87,19 @@ caught = 0
   world.gather
 end
 puts "hunt: in_trees=#{in_trees} out=#{out.inspect} beat=#{beat} caught=#{caught} score=#{world.score} left=#{world.maze.left}"
+
+# The whole game, played from the title until he is eaten: every screen, and the same pictures everywhere.
+game = Kolobok::Game.new
+play = SpinTop::Loop.new(game, Kolobok::Game::WIDTH, Kolobok::Game::HEIGHT)
+scenes = []
+pictures = 7
+12_000.times do |frame|
+  held = [SpinTop::Input::LEFT, SpinTop::Input::UP, SpinTop::Input::RIGHT, SpinTop::Input::DOWN][frame / 45 % 4]
+  play.frame(1, held, frame == 90 ? SpinTop::Input::START : 0)
+  SpinTop::Sound.queue.clear
+  pictures = (pictures * 31 + play.screen.checksum) & 0xFFFFFF if frame % 10 == 0
+  scenes << game.scene.to_s if scenes.empty? || scenes.last != game.scene.to_s
+  break if game.scene == :lost
+end
+puts "scenes=#{scenes.join(" ")}"
+puts "score=#{game.world.score} pictures=#{pictures}"

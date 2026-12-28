@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # Plays examples/meadow.rb to its end without a window.
 require "spin_top"
 require_relative "../examples/meadow/game"

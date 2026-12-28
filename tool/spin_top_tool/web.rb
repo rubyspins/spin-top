@@ -17,7 +17,7 @@ module SpinTopTool
       native = compile_native("emcc", "-O2", SDL)
       @spinel.compile(@program, output, [*native, SDL, "-sMIN_WEBGL_VERSION=2", "-sMAX_WEBGL_VERSION=2",
                                          "--shell-file", File.join(ROOT, "web/shell.html")],
-                      "--target=wasm32-emscripten")
+        "--target=wasm32-emscripten")
       title
       FileUtils.rm_rf(objects)
       output

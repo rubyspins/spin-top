@@ -15,7 +15,7 @@ class SdlTest < Minitest::Test
       old, new = sources.map do |source|
         FileUtils.mkdir_p(File.join(source, "include/SDL3"))
         FileUtils.touch(File.join(source, "include/SDL3/SDL.h"))
-        SpinTopTool::Sdl.new(dir, source: source)
+        SpinTopTool::Sdl.new(dir, source:)
       end
       refute_equal old.directory, new.directory
       FileUtils.mkdir_p(old.directory)

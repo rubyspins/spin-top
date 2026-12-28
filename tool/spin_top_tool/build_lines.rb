@@ -29,8 +29,6 @@ module SpinTopTool
       end
     end
 
-    def refuse(library)
-      raise Error, "The game needs #{library}, which this platform does not have"
-    end
+    def refuse(library) = raise Error, "The game needs #{library}, which this platform does not have"
   end
 end

@@ -23,7 +23,7 @@ class CrossTest < Minitest::Test
       File.write(File.join(root, "bin/cc"), "#!/bin/sh\nprintf '%s|' \"$@\" >> '#{root}/compiled'\nfor last; do :; done\n: > \"$last\"\n")
       File.chmod(0o755, File.join(root, "bin/cc"))
       game = File.expand_path("../examples/hello.rb", __dir__)
-      toaster = -> { Toaster.new(game, spinel: SpinTopTool::Spinel.new(root: root), build: File.join(root, "build")) }
+      toaster = -> { Toaster.new(game, spinel: SpinTopTool::Spinel.new(root:), build: File.join(root, "build")) }
       FileUtils.mkdir_p(File.join(root, "build/toaster/hello"))
       FileUtils.touch(File.join(root, "build/toaster/hello/game.c"))
       yield root, toaster
@@ -61,7 +61,7 @@ class CrossTest < Minitest::Test
       folder = File.join(root, "build/signed/hello")
       FileUtils.mkdir_p(folder)
       FileUtils.touch(File.join(folder, "game.c"))
-      signed = -> { Signed.new(game, spinel: SpinTopTool::Spinel.new(root: root), build: File.join(root, "build")).build }
+      signed = -> { Signed.new(game, spinel: SpinTopTool::Spinel.new(root:), build: File.join(root, "build")).build }
       2.times { assert_raises(SpinTopTool::Error) { signed.call } }
       FileUtils.touch(File.join(root, "signature"))
       assert_path_exists signed.call
@@ -71,7 +71,7 @@ class CrossTest < Minitest::Test
   def test_refuses_a_path_with_a_space
     with_spinel do |root|
       game = File.expand_path("../examples/hello.rb", __dir__)
-      toaster = Toaster.new(game, spinel: SpinTopTool::Spinel.new(root: root), build: File.join(root, "my games"))
+      toaster = Toaster.new(game, spinel: SpinTopTool::Spinel.new(root:), build: File.join(root, "my games"))
       error = assert_raises(SpinTopTool::Error) { toaster.build }
       assert_includes error.message, "path with a space"
     end

@@ -66,8 +66,6 @@ module Kolobok
       @done = PARTS - @done
     end
 
-    def open?(way, den)
-      @maze.open?(@column + Maze::DX[way], @row + Maze::DY[way], den)
-    end
+    def open?(way, den) = @maze.open?(@column + Maze::DX[way], @row + Maze::DY[way], den)
   end
 end

@@ -27,7 +27,7 @@ module SpinTopTool
 
     def library
       sdl.library("libSDL3.a", "-DCMAKE_SYSTEM_NAME=iOS", "-DCMAKE_OSX_SYSROOT=#{SDK}", "-DCMAKE_OSX_ARCHITECTURES=arm64",
-                  "-DCMAKE_OSX_DEPLOYMENT_TARGET=#{OLDEST}")
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=#{OLDEST}")
     end
 
     def cc = ["xcrun", "--sdk", SDK, "clang", "-target", "arm64-apple-ios#{OLDEST}-simulator"]

@@ -32,7 +32,13 @@ module Meadow
       dz = (input.down?(:down) ? 1 : 0) - (input.down?(:up) ? 1 : 0)
       jump if input.pressed?(:a) && @stands
       go(dx, dz)
-      act(if !@stands then :jump elsif dx == 0 && dz == 0 then :idle else :run end)
+      act(if !@stands
+            :jump
+          elsif dx == 0 && dz == 0
+            :idle
+          else
+            :run
+          end)
       pick
     end
 

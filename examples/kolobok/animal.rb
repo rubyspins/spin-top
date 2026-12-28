@@ -43,9 +43,7 @@ module Kolobok
       @mood = :hunting if @mood == :scared
     end
 
-    def beat
-      @mood = :beaten
-    end
+    def beat = @mood = :beaten
 
     def step(bun, wolf, resting)
       if @mood == :waiting

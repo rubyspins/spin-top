@@ -70,7 +70,7 @@ module SpinTopTool
     end
 
     def beside(uri)
-      name = uri.gsub(/%(\h\h)/) { $1.hex.chr }.force_encoding("UTF-8")
+      name = uri.gsub(/%(\h\h)/) { ::Regexp.last_match(1).hex.chr }.force_encoding("UTF-8")
       path = File.join(File.dirname(@path), name)
       File.file?(path) ? File.binread(path) : raise(Error, "#{@path} needs #{name}, which is not beside it")
     end
@@ -172,7 +172,7 @@ module SpinTopTool
       values = items(sampler.fetch("output"))
       way = sampler.fetch("interpolation", "LINEAR")
       values = values.each_slice(3).map { |_, middle, _| middle } if way == "CUBICSPLINE"
-      { node: target["node"], path: target["path"], times: items(sampler.fetch("input")).flatten, values: values, step: way == "STEP" }
+      { node: target["node"], path: target["path"], times: items(sampler.fetch("input")).flatten, values:, step: way == "STEP" }
     end
 
     def value(track, time)

@@ -111,13 +111,11 @@ module SpinTop
       tr = radius * Math.sin(top)
       br = radius * Math.sin(bottom)
       quad(x + tr * Math.sin(left), ty, z + tr * Math.cos(left),
-           x + br * Math.sin(left), by, z + br * Math.cos(left),
-           x + br * Math.sin(right), by, z + br * Math.cos(right),
-           x + tr * Math.sin(right), ty, z + tr * Math.cos(right), color)
+        x + br * Math.sin(left), by, z + br * Math.cos(left),
+        x + br * Math.sin(right), by, z + br * Math.cos(right),
+        x + tr * Math.sin(right), ty, z + tr * Math.cos(right), color)
     end
 
-    def vertex(x, y, z, color)
-      corner((x * 1000).round.to_i, (y * 1000).round.to_i, (z * 1000).round.to_i, color)
-    end
+    def vertex(x, y, z, color) = corner((x * 1000).round.to_i, (y * 1000).round.to_i, (z * 1000).round.to_i, color)
   end
 end

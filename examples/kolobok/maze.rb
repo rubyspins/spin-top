@@ -39,16 +39,20 @@ module Kolobok
 
     def initialize
       @cells = HALF.map { |half| half + half[0, 9].to_s.reverse }.join
-      @food = @cells.each_char.map { |cell| cell == "." ? 1 : cell == "o" ? 2 : 0 }
+      @food = @cells.each_char.map do |cell|
+        if cell == "."
+          1
+        else
+          cell == "o" ? 2 : 0
+        end
+      end
       @left = @food.count { |food| food > 0 }
     end
 
     # The path through the forest goes round, from one side to the other.
     def wrap(column) = column % COLUMNS
 
-    def cell(column, row)
-      row < 0 || row >= ROWS ? "#" : @cells[row * COLUMNS + wrap(column)].to_s
-    end
+    def cell(column, row) = row < 0 || row >= ROWS ? "#" : @cells[row * COLUMNS + wrap(column)].to_s
 
     def tree?(column, row) = cell(column, row) == "#"
 

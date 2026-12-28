@@ -1,0 +1,36 @@
+# What reek found when spin-lint was added. Written by spin-lint --todo: fix and remove, don't add.
+detectors:
+  BooleanParameter:
+    exclude:
+    - SpinTop::Screen#model
+    - SpinTop::Screen#sprite
+  LongParameterList:
+    exclude:
+    - SpinTop::Box#initialize
+    - SpinTop::Mesh#ball
+    - SpinTop::Mesh#box
+    - SpinTop::Mesh#patch
+    - SpinTop::Mesh#quad
+    - SpinTop::Mesh#triangle
+    - SpinTop::Screen#camera
+    - SpinTop::Screen#mesh
+    - SpinTop::Screen#model
+    - SpinTop::Screen#sprite
+    - SpinTop::Screen#stand
+  NestedIterators:
+    exclude:
+    - SpinTopTool::Gltf#skinned
+    - SpinTopTool::Shape#to_s
+  TooManyInstanceVariables:
+    exclude:
+    - Kolobok::World
+    - Meadow::Game
+    - SpinTop::Box
+  UncommunicativeMethodName:
+    exclude:
+    - Kolobok::Walker#x
+    - Kolobok::Walker#y
+  UnusedParameters:
+    exclude:
+    - SpinTop::Game#draw
+    - SpinTop::Game#update

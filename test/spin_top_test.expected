@@ -1,4 +1,4 @@
-version=0.1.0
+version=0.1.1
 init_count=1
 left=true right=false a=true left_pressed=false
 button_error=No such button: select

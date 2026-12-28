@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # Builds and runs the same work in each language that is installed, and prints a table.
 # Usage: ruby bench/run.rb [times]
 require "fileutils"

@@ -9,7 +9,7 @@ play = SpinTop::Loop.new(game, 320, 240)
 puts "hare=#{HARE.poses.length} poses, #{HARE.poses[0].vertices.length / SpinTop::Mesh::VERTEX / 3} triangles, #{HARE.clips.map { |clip| clip.name }.join(" ")}"
 
 30.times { play.frame(1, 0, 0) }
-puts "stands=#{((game.hare.y - Meadow::Game::TALL / 2 - Meadow::Land::GROUND.height_at(0, 0).to_f).abs < 0.001)}"
+puts "stands=#{(game.hare.y - Meadow::Game::TALL / 2 - Meadow::Land::GROUND.height_at(0, 0).to_f).abs < 0.001}"
 
 play.frame(1, 0, SpinTop::Input::A)
 top = 0.0

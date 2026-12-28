@@ -28,9 +28,7 @@ module SpinTop
     end
 
     # Forgets the last frame.
-    def start
-      @size = 0
-    end
+    def start = @size = 0
 
     def clear(color)
       add(CLEAR)
@@ -64,14 +62,12 @@ module SpinTop
       index = 0
       while index < text.bytesize
         glyph = Font.sprite(text.getbyte(index).to_i)
-        sprite(glyph, x + index * Font::WIDTH * scale, y, tint: color, scale: scale) unless glyph.id == Font::BLANK.id
+        sprite(glyph, x + index * Font::WIDTH * scale, y, tint: color, scale:) unless glyph.id == Font::BLANK.id
         index += 1
       end
     end
 
-    def centered(text, y, color = WHITE, scale: 1)
-      text(text, (@width - text.bytesize * Font::WIDTH * scale + scale) / 2, y, color, scale: scale)
-    end
+    def centered(text, y, color = WHITE, scale: 1) = text(text, (@width - text.bytesize * Font::WIDTH * scale + scale) / 2, y, color, scale:)
 
     # Where the meshes after it are seen from. Experimental, as mesh is.
     def camera(x, y, z, target_x, target_y, target_z, angle: 50)
@@ -92,7 +88,7 @@ module SpinTop
     # Without a clip it is the first pose.
     def model(model, x, y, z, clip: nil, time: 0.0, once: false, turn_x: 0.0, turn_y: 0.0, turn_z: 0.0, scale: 1.0)
       if clip.nil?
-        mesh(model.poses[0], x, y, z, turn_x: turn_x, turn_y: turn_y, turn_z: turn_z, scale: scale)
+        mesh(model.poses[0], x, y, z, turn_x:, turn_y:, turn_z:, scale:)
         return
       end
 

@@ -82,7 +82,7 @@ MODEL
 puts "model=#{flag.poses.length} poses, #{flag.poses[1].vertices.inspect}"
 shown = lambda do |clip, time, once|
   screen.start
-  screen.model(flag, 1, 0, 0, clip: clip, time: time, once: once)
+  screen.model(flag, 1, 0, 0, clip:, time:, once:)
   first = flag.poses[0].id
   screen.list[0] == SpinTop::Screen::BLEND ? "#{screen.list[1] - first}>#{screen.list[2] - first} #{screen.list[3]} x=#{screen.list[4]}" : "#{screen.list[1] - first} x=#{screen.list[2]}"
 end

@@ -11,7 +11,7 @@ class AndroidTest < Minitest::Test
       kept = ENV["ANDROID_HOME"]
       ENV["ANDROID_HOME"] = root
       game = File.expand_path("../examples/hello.rb", __dir__)
-      yield SpinTopTool::Android.new(game, spinel: SpinTopTool::Spinel.new(root: root), build: root)
+      yield SpinTopTool::Android.new(game, spinel: SpinTopTool::Spinel.new(root:), build: root)
     ensure
       ENV["ANDROID_HOME"] = kept
     end

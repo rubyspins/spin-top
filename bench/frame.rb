@@ -68,9 +68,7 @@ end
 
 def now = Process.clock_gettime(Process::CLOCK_MONOTONIC, :float_millisecond)
 
-def report(name, total, worst, sum)
-  puts "#{name} #{total / FRAMES} #{worst} #{sum}"
-end
+def report(name, total, worst, sum) = puts "#{name} #{total / FRAMES} #{worst} #{sum}"
 
 models = Models.new
 paths = Paths.new

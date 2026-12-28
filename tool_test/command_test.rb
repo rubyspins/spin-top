@@ -8,7 +8,7 @@ class CommandTest < Minitest::Test
   def run_command(*arguments)
     out = StringIO.new
     err = StringIO.new
-    [SpinTopTool::Command.new(out: out, err: err).run(arguments), out.string, err.string]
+    [SpinTopTool::Command.new(out:, err:).run(arguments), out.string, err.string]
   end
 
   def test_shows_how_to_use_it
@@ -27,7 +27,7 @@ class CommandTest < Minitest::Test
 
   def test_names_a_missing_program
     with_spinel do |root|
-      error = assert_raises(SpinTopTool::Error) { SpinTopTool::Web.new("missing.rb", spinel: SpinTopTool::Spinel.new(root: root)) }
+      error = assert_raises(SpinTopTool::Error) { SpinTopTool::Web.new("missing.rb", spinel: SpinTopTool::Spinel.new(root:)) }
       assert_equal "No such program: missing.rb", error.message
     end
   end
@@ -47,7 +47,7 @@ class SpinelTest < Minitest::Test
 
   def test_gives_each_link_word_by_itself
     with_spinel do |root|
-      SpinTopTool::Spinel.new(root: root).compile("game.rb", "game", ["a.o", "-lSDL3"])
+      SpinTopTool::Spinel.new(root:).compile("game.rb", "game", ["a.o", "-lSDL3"])
       called = File.readlines(File.join(root, "called"), chomp: true)
       assert_equal ["game.rb", "-o", "game", "--link", "a.o", "--link", "-lSDL3"], called.last(7)
       assert_includes called, "SPIN_TOP_NATIVE"
@@ -57,7 +57,7 @@ class SpinelTest < Minitest::Test
   def test_the_web_needs_its_runtime
     with_spinel do |root|
       game = File.expand_path("../examples/hello.rb", __dir__)
-      web = SpinTopTool::Web.new(game, spinel: SpinTopTool::Spinel.new(root: root), build: root)
+      web = SpinTopTool::Web.new(game, spinel: SpinTopTool::Spinel.new(root:), build: root)
       error = assert_raises(SpinTopTool::Error) { web.build }
       assert_includes error.message, "make emscripten-rt"
     end

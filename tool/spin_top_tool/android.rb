@@ -27,12 +27,12 @@ module SpinTopTool
 
     def library
       sdl.library("libSDL3.so", "-DCMAKE_TOOLCHAIN_FILE=#{ndk}/build/cmake/android.toolchain.cmake", "-DANDROID_ABI=#{ABI}",
-                  "-DANDROID_PLATFORM=android-#{OLDEST}")
+        "-DANDROID_PLATFORM=android-#{OLDEST}")
     end
 
     def sdk
       @sdk ||= [ENV["ANDROID_HOME"], File.expand_path("~/Library/Android/sdk"), File.expand_path("~/Android/Sdk")]
-               .compact.find { |path| File.directory?(path) } || raise(Error, "No Android SDK: set ANDROID_HOME to it")
+        .compact.find { |path| File.directory?(path) } || raise(Error, "No Android SDK: set ANDROID_HOME to it")
     end
 
     # The newest of a part of the SDK.
@@ -71,7 +71,7 @@ module SpinTopTool
       plain = File.join(directory, "plain.apk")
       File.write(manifest, description)
       Shell.run(tool("aapt2"), "link", "-I", platform_jar, "--manifest", manifest, "-o", plain,
-                "--min-sdk-version", OLDEST.to_s, "--target-sdk-version", File.basename(File.dirname(platform_jar))[/\d+/])
+        "--min-sdk-version", OLDEST.to_s, "--target-sdk-version", File.basename(File.dirname(platform_jar))[/\d+/])
       Shell.run("env", "-C", package, "zip", "-q", "-r", plain, ".")
       Shell.run(tool("zipalign"), "-f", "-P", "16", "4", plain, output)
       Shell.run(tool("apksigner"), "sign", "--ks", key, *KEY, output)
@@ -85,9 +85,9 @@ module SpinTopTool
 
       FileUtils.mkdir_p(folder)
       Shell.run("javac", "-nowarn", "--release", "11", "-classpath", platform_jar, "-d", File.join(folder, "classes"),
-                *Dir[File.join(sdl.source, "android-project/app/src/main/java/**/*.java")])
+        *Dir[File.join(sdl.source, "android-project/app/src/main/java/**/*.java")])
       Shell.run(tool("d8"), "--release", "--min-api", OLDEST.to_s, "--lib", platform_jar, "--output", folder,
-                *Dir[File.join(folder, "classes/**/*.class")])
+        *Dir[File.join(folder, "classes/**/*.class")])
       path
     end
 
@@ -96,7 +96,7 @@ module SpinTopTool
         next if File.file?(path)
 
         Shell.run("keytool", "-genkeypair", "-keystore", path, "-storepass", "android", "-keypass", "android", "-alias", "debug",
-                  "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000", "-dname", "CN=Debug")
+          "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000", "-dname", "CN=Debug")
       end
     end
 

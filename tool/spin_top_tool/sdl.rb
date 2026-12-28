@@ -24,7 +24,7 @@ module SpinTopTool
       return path if File.file?(path)
 
       Shell.run("cmake", "-S", source, "-B", @directory, "-DCMAKE_BUILD_TYPE=Release", "-DSDL_TEST_LIBRARY=OFF",
-                "-DSDL_SHARED=#{file.end_with?(".so") ? "ON" : "OFF"}", "-DSDL_STATIC=#{file.end_with?(".a") ? "ON" : "OFF"}", *options)
+        "-DSDL_SHARED=#{file.end_with?(".so") ? "ON" : "OFF"}", "-DSDL_STATIC=#{file.end_with?(".a") ? "ON" : "OFF"}", *options)
       Shell.run("cmake", "--build", @directory, "--parallel", "6")
       path
     end

@@ -15,7 +15,5 @@ class BuildLinesTest < Minitest::Test
     assert_includes error.message, "-lssl"
   end
 
-  def test_refuses_a_line_it_does_not_know
-    assert_raises(SpinTopTool::Error) { SpinTopTool::BuildLines.new("magic 1") }
-  end
+  def test_refuses_a_line_it_does_not_know = assert_raises(SpinTopTool::Error) { SpinTopTool::BuildLines.new("magic 1") }
 end

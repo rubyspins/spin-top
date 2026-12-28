@@ -97,7 +97,7 @@ module Kolobok
     ART
     # In the order of Animal's kinds.
     ANIMALS = [HARE, WOLF, BEAR, FOX].freeze
-    NAMES = ["HARE", "WOLF", "BEAR", "FOX"].freeze
+    NAMES = %w[HARE WOLF BEAR FOX].freeze
 
     EYES = SpinTop::Sprite.new(<<~ART, PALETTE)
       ............
@@ -145,17 +145,17 @@ module Kolobok
 
     # Kolobok in three dimensions, for the title.
     BALL = SpinTop::Mesh.new
-                        .ball(0, 0, 0, 1.0, 0xF2B544, rings: 14)
-                        .ball(-0.34, 0.25, 0.86, 0.17, 0xFFFFFF, rings: 6)
-                        .ball(0.34, 0.25, 0.86, 0.17, 0xFFFFFF, rings: 6)
-                        .ball(-0.32, 0.24, 0.99, 0.08, 0x2A1608, rings: 5)
-                        .ball(0.32, 0.24, 0.99, 0.08, 0x2A1608, rings: 5)
-                        .ball(-0.58, -0.12, 0.76, 0.14, 0xE8743B, rings: 5)
-                        .ball(0.58, -0.12, 0.76, 0.14, 0xE8743B, rings: 5)
-                        .ball(0, 0.03, 1.0, 0.09, 0xC77F2A, rings: 5)
-                        .box(0, -0.34, 0.93, 0.44, 0.07, 0.1, 0x2A1608)
-                        .box(-0.24, -0.29, 0.92, 0.07, 0.12, 0.1, 0x2A1608)
-                        .box(0.24, -0.29, 0.92, 0.07, 0.12, 0.1, 0x2A1608)
+      .ball(0, 0, 0, 1.0, 0xF2B544, rings: 14)
+      .ball(-0.34, 0.25, 0.86, 0.17, 0xFFFFFF, rings: 6)
+      .ball(0.34, 0.25, 0.86, 0.17, 0xFFFFFF, rings: 6)
+      .ball(-0.32, 0.24, 0.99, 0.08, 0x2A1608, rings: 5)
+      .ball(0.32, 0.24, 0.99, 0.08, 0x2A1608, rings: 5)
+      .ball(-0.58, -0.12, 0.76, 0.14, 0xE8743B, rings: 5)
+      .ball(0.58, -0.12, 0.76, 0.14, 0xE8743B, rings: 5)
+      .ball(0, 0.03, 1.0, 0.09, 0xC77F2A, rings: 5)
+      .box(0, -0.34, 0.93, 0.44, 0.07, 0.1, 0x2A1608)
+      .box(-0.24, -0.29, 0.92, 0.07, 0.12, 0.1, 0x2A1608)
+      .box(0.24, -0.29, 0.92, 0.07, 0.12, 0.1, 0x2A1608)
 
     # Flat land in tiles: the iOS simulator loses triangles that reach far outside the screen.
     def self.land(height, front, depth, rows, color)

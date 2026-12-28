@@ -161,9 +161,9 @@ module Kolobok
 
     # Someone on the way round is seen on both sides.
     def across(screen, sprite, x, y, tint)
-      screen.sprite(sprite, x, y, tint: tint)
-      screen.sprite(sprite, x + WIDTH, y, tint: tint) if x < 0
-      screen.sprite(sprite, x - WIDTH, y, tint: tint) if x > WIDTH - CELL
+      screen.sprite(sprite, x, y, tint:)
+      screen.sprite(sprite, x + WIDTH, y, tint:) if x < 0
+      screen.sprite(sprite, x - WIDTH, y, tint:) if x > WIDTH - CELL
     end
 
     def draw_score(screen)

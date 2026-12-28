@@ -7,9 +7,7 @@ module SpinTopTool
 
     module_function
 
-    def multiply(a, b)
-      Array.new(16) { |index| (0..3).sum { |i| a[i * 4 + index % 4] * b[index / 4 * 4 + i] } }
-    end
+    def multiply(a, b) = Array.new(16) { |index| (0..3).sum { |i| a[i * 4 + index % 4] * b[index / 4 * 4 + i] } }
 
     def move(matrix, point)
       x, y, z = point

@@ -1,6 +1,6 @@
 # Contributing
 
-You need Ruby 3.2 or newer, the `rbs` gem, and the Spinel in `.spinel-version`.
+You need Ruby 3.4 or newer, the `rbs` gem, and the Spinel in `.spinel-version`.
 
 ```sh
 bin/verify --spinel-root /path/to/spinel   # the library on CRuby and Spinel, the gem, the signatures

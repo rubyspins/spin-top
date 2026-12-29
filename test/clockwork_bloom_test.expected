@@ -1,5 +1,8 @@
 trig=[[256, 0], [181, 181], [0, 256], [-181, 181], [-256, 0], [-181, -181], [0, -256], [181, -181]]
 angle_to=[0, 32, 64, 96, 128, 160, 192, 224]
-player=4832,17664 lives=2 hits=1
-bullets=56 sample=[[14947, 19229, 43, 85], [11291, 19465, 23, 93], [7970, 18784, 2, 96], [5153, 17366, -19, 94]]
-checksum=7739581
+graze_once=1 score=50
+thresholds=[2, 3, 4] phase=4 hp=0 defeated=true
+defeat: scene=lost frame=1505 lives=0 hp=636
+restarted: scene=play frame=0 hp=1440 lives=3 bullets=0 score=0 graze=0 phases=[]
+victory: scene=won frame=43 bullets=0 score=255
+fight: scene=lost frame=481 phase=1 hp=1402 graze=11 score=740 checksum=10551668

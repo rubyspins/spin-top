@@ -1,5 +1,6 @@
 require "spin_top"
 require_relative "../examples/clockwork_bloom/game"
+require_relative "../bench/clockwork_bloom/replay"
 
 # 1. Integer geometry
 trig = ClockworkBloom::Trig
@@ -83,3 +84,12 @@ checksum = 7
   break unless game.scene == :play
 end
 puts "fight: scene=#{game.scene} frame=#{game.world.frame} phase=#{game.world.boss.phase} hp=#{game.world.boss.health} graze=#{game.world.graze} score=#{game.world.score} checksum=#{checksum}"
+
+# 7. Versioned winning replay matches across repeat runs and catches input divergence
+replay_frames = ClockworkBloom::Replay.expand
+first_run = ClockworkBloom::Replay.verify(game, play, replay_frames)
+second_run = ClockworkBloom::Replay.verify(game, play, replay_frames)
+mutated_run = ClockworkBloom::Replay.verify(game, play, ClockworkBloom::Replay.mutate(replay_frames))
+puts "replay: v=#{ClockworkBloom::Replay::VERSION} ok=#{ClockworkBloom::Replay.mismatches(first_run).empty?} repeat=#{first_run == second_run}"
+puts "replay_result: scene=#{first_run[:scene]} frames=#{first_run[:frames]} victory=#{first_run[:victory_frame]} phases=#{first_run[:phase_frames].inspect} score=#{first_run[:score]} graze=#{first_run[:graze]} checksum=#{first_run[:checksum]}"
+puts "divergence_caught=#{!ClockworkBloom::Replay.mismatches(mutated_run).empty?}"

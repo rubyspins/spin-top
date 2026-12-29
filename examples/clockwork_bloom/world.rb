@@ -13,7 +13,7 @@ module ClockworkBloom
     BULLET_HIT_RADIUS = 192   # 3 px
     BULLET_GRAZE_RADIUS = 256 # 4 px
 
-    attr_reader :player, :boss, :bullets, :shots, :stats
+    attr_reader :player, :boss, :bullets, :shots
 
     def initialize
       @player = Player.new(WIDTH, HEIGHT)

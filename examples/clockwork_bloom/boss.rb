@@ -22,7 +22,7 @@ module ClockworkBloom
     CORE_ARMS = 14
     CORE_SPEED = 108
 
-    attr_reader :pos_x, :pos_y, :health, :phase, :timer, :flower
+    attr_reader :pos_x, :pos_y, :health, :phase, :flower
 
     def initialize(width)
       @center_x = width / 2 * Trig::SCALE

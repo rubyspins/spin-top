@@ -11,7 +11,7 @@ module ClockworkBloom
       new(pos_x, pos_y, vx, vy, kind)
     end
 
-    attr_reader :pos_x, :pos_y, :vel_x, :vel_y, :kind
+    attr_reader :pos_x, :pos_y, :kind
 
     def initialize(pos_x, pos_y, vel_x, vel_y, kind)
       @pos_x = pos_x

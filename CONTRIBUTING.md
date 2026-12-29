@@ -7,6 +7,7 @@ bin/verify --spinel-root /path/to/spinel   # the library on CRuby and Spinel, th
 ruby tool_test/all.rb                      # the spin-top command
 ruby -Ilib test/kolobok_test.rb | diff - test/kolobok_test.expected
 ruby -Ilib test/meadow_test.rb | diff - test/meadow_test.expected
+ruby -Ilib test/clockwork_bloom_test.rb | diff - test/clockwork_bloom_test.expected
 ```
 
 - `lib/` is Ruby that both CRuby and Spinel run. A game fills one list of numbers for each frame, and `native/render.c` draws it.

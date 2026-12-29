@@ -91,9 +91,11 @@ spin-top run examples/kolobok.rb
 
 [examples/meadow.rb](examples/meadow.rb) is 3D: a hare runs over hills, climbs and collects carrots.
 
+[examples/clockwork_bloom.rb](examples/clockwork_bloom.rb) is a four-phase bullet hell boss fight with focus movement, automatic fire and bullet grazing, also used for headless Ruby runtime benchmarking.
+
 ## Speed
 
-A frame that moves 1,000 objects and writes them to the draw list takes 0.034 ms of Ruby compiled by Spinel, next to 0.031 ms in Go, 0.013 in Rust, 0.057 in LuaJIT and 1.3 in Python. See [bench](bench/README.md).
+A frame that moves 1,000 objects and writes them to the draw list takes 0.034 ms of Ruby compiled by Spinel, next to 0.031 ms in Go, 0.013 in Rust, 0.057 in LuaJIT and 1.3 in Python. [bench](bench/README.md) also includes the Clockwork Bloom replay benchmark comparing CRuby, CRuby with YJIT, `rubyspins/spinel` and upstream `matz/spinel`.
 
 ## Limits
 

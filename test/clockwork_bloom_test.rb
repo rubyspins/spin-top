@@ -78,6 +78,7 @@ checksum = 7
          else SpinTop::Input::LEFT | SpinTop::Input::B
          end
   play.frame(1, held, 0)
+  SpinTop::Sound.queue.clear
   checksum = (checksum * 31 + play.screen.checksum) & 0xFFFFFF if frame % 20 == 0
   break unless game.scene == :play
 end

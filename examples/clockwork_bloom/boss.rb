@@ -19,8 +19,8 @@ module ClockworkBloom
     RING_ARMS = 8
     OUTER_SPEED = 104
     INNER_SPEED = 96
-    CORE_ARMS = 12
-    CORE_SPEED = 112
+    CORE_ARMS = 14
+    CORE_SPEED = 108
 
     attr_reader :pos_x, :pos_y, :health, :phase, :timer, :flower
 
@@ -129,8 +129,8 @@ module ClockworkBloom
     end
 
     def fire_exposed_core(bullets)
-      if @timer % 24 == 0
-        pulse_offset = (@timer / 24).odd? ? 11 : 0
+      if @timer % 26 == 0
+        pulse_offset = (@timer / 26).odd? ? 9 : 0
         emit_ring(bullets, CORE_ARMS, pulse_offset, CORE_SPEED, :core)
       end
       return unless @timer % 14 == 0

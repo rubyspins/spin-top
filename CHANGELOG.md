@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.2.0] - 2026-12-30
 
 - Needs Ruby 3.4 or later. Ruby 3.2 has reached the end of its life, and 3.3 does in March 2027.
 - Added the `clockwork_bloom.rb` bullet hell boss fight example and its headless Ruby runtime replay benchmark (CRuby, YJIT, ZJIT, and Spinel) under `bench/`.

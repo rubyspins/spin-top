@@ -3,10 +3,11 @@ require_relative "../bench/clockwork_bloom/report"
 
 class ClockworkBloomBenchTest < Minitest::Test
   def test_parses_worker_key_values
-    parsed = ClockworkBloom::Report.parse_kv("mode=bench\nmedian_fps=5123.45\nyjit=enabled\n")
+    parsed = ClockworkBloom::Report.parse_kv("mode=bench\nmedian_fps=5123.45\nyjit=disabled\nzjit=enabled\n")
     assert_equal "bench", parsed["mode"]
     assert_equal "5123.45", parsed["median_fps"]
-    assert_equal "enabled", parsed["yjit"]
+    assert_equal "disabled", parsed["yjit"]
+    assert_equal "enabled", parsed["zjit"]
   end
 
   def test_normalizes_github_remote_urls
@@ -15,23 +16,28 @@ class ClockworkBloomBenchTest < Minitest::Test
     assert_equal "unknown", ClockworkBloom::Report.normalize_repo(nil)
   end
 
-  def test_enforces_expected_yjit_state
-    assert_nil ClockworkBloom::Report.validate_yjit("disabled", "disabled")
-    assert_nil ClockworkBloom::Report.validate_yjit("enabled", "enabled")
-    assert_match(/expected yjit=enabled/, ClockworkBloom::Report.validate_yjit("enabled", "disabled"))
-    assert_match(/expected yjit=disabled/, ClockworkBloom::Report.validate_yjit("disabled", "enabled"))
+  def test_enforces_expected_jit_state
+    assert_nil ClockworkBloom::Report.validate_jit(:off, "disabled", "disabled")
+    assert_nil ClockworkBloom::Report.validate_jit(:off, "disabled", "unavailable")
+    assert_nil ClockworkBloom::Report.validate_jit(:yjit, "enabled", "disabled")
+    assert_nil ClockworkBloom::Report.validate_jit(:zjit, "disabled", "enabled")
+    assert_match(/expected jit=yjit/, ClockworkBloom::Report.validate_jit(:yjit, "disabled", "disabled"))
+    assert_match(/expected jit=zjit/, ClockworkBloom::Report.validate_jit(:zjit, "disabled", "disabled"))
+    assert_match(/expected jit=off/, ClockworkBloom::Report.validate_jit(:off, "disabled", "enabled"))
   end
 
   def test_table_computes_speedups_and_hides_scores_for_failures
     rows = [
-      { id: :cruby, label: "CRuby (YJIT off)", kind: :cruby, status: "ok", yjit: "disabled", median_fps: 5000.0 },
-      { id: :yjit, label: "CRuby (YJIT on)", kind: :cruby, status: "ok", yjit: "enabled", median_fps: 15_000.0 },
-      { id: :fork, label: "Spinel (rubyspins/spinel)", kind: :spinel, status: "mismatch", yjit: "n/a", median_fps: 50_000.0 },
+      { id: :cruby, label: "CRuby (JIT off)", kind: :cruby, status: "ok", jit: "off", median_fps: 5000.0 },
+      { id: :yjit, label: "CRuby (YJIT)", kind: :cruby, status: "ok", jit: "yjit", median_fps: 15_000.0 },
+      { id: :zjit, label: "CRuby (ZJIT)", kind: :cruby, status: "ok", jit: "zjit", median_fps: 20_000.0 },
+      { id: :fork, label: "Spinel (rubyspins/spinel)", kind: :spinel, status: "mismatch", jit: "n/a", median_fps: 50_000.0 },
       { id: :upstream, label: "Spinel (matz/spinel)", kind: :spinel, status: "build failed" }
     ]
     table = ClockworkBloom::Report.format_table(rows)
-    assert_includes table, "| CRuby (YJIT off) | ok | disabled | 5000.00 | 1.00x |"
-    assert_includes table, "| CRuby (YJIT on) | ok | enabled | 15000.00 | 3.00x |"
+    assert_includes table, "| CRuby (JIT off) | ok | off | 5000.00 | 1.00x |"
+    assert_includes table, "| CRuby (YJIT) | ok | yjit | 15000.00 | 3.00x |"
+    assert_includes table, "| CRuby (ZJIT) | ok | zjit | 20000.00 | 4.00x |"
     assert_includes table, "| Spinel (rubyspins/spinel) | mismatch | n/a | - | - |"
     assert_includes table, "| Spinel (matz/spinel) | build failed | - | - | - |"
   end

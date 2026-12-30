@@ -37,7 +37,7 @@ ruby bench/clockwork_bloom.rb \
   --upstream-root /path/to/matz-spinel
 ```
 
-- `--ruby PATH` (or `RUBY_BIN`): CRuby binary compared with `--disable-yjit` and `--yjit` (default: current Ruby).
+- `--ruby PATH` (or `RUBY_BIN`): CRuby binary compared with `--disable-yjit`, `--yjit` and `--zjit` (default: current Ruby; ZJIT is reported as `unavailable` on older Rubies without `--zjit`).
 - `--fork-root DIR` (or `SPINEL_FORK_ROOT`, falling back to `SPINEL_ROOT`): `rubyspins/spinel` checkout.
 - `--upstream-root DIR` (or `SPINEL_UPSTREAM_ROOT`): upstream `matz/spinel` checkout.
 - `--warmup N` (default `1`), `--runs N` (default `5`), `--verify-only` (check replay parity without timing).
@@ -46,14 +46,15 @@ ruby bench/clockwork_bloom.rb \
 
 - Spinel binaries compile outside the timer. Each runtime warms up in the same process that is timed, resets game state between fights, and reports the median FPS across five full replays.
 - Replay verification (phase transition frames, victory frame, score, graze count and sampled draw-command checksum) runs separately so checksum work does not inflate timed frames.
-- Speedup is relative to CRuby with YJIT off (`1.00x`). Build failures, missing checkouts, invalid YJIT states and replay mismatches are reported explicitly without a speed score.
-- Provenance prints Ruby version, YJIT state and each Spinel checkout's repository, commit SHA and version string.
+- Speedup is relative to CRuby with JIT off (`1.00x`). Build failures, missing checkouts, invalid JIT states and replay mismatches are reported explicitly without a speed score.
+- Provenance prints Ruby version, JIT state and each Spinel checkout's repository, commit SHA and version string.
 
 Sample local run on 2026-12-30 (Apple Silicon, macOS, Ruby 4.1.0, `warmup=1`, `runs=5`):
 
-| Runtime | Status | YJIT | Median FPS | Speedup |
+| Runtime | Status | JIT | Median FPS | Speedup |
 | --- | --- | --- | --- | --- |
-| CRuby (YJIT off) | ok | disabled | 5470.35 | 1.00x |
-| CRuby (YJIT on) | ok | enabled | 35032.94 | 6.40x |
-| Spinel (`rubyspins/spinel` `d0ddee02ac`) | ok | n/a | 161714.26 | 29.56x |
-| Spinel (`matz/spinel` `3789bc7b0d`) | ok | n/a | 160458.89 | 29.33x |
+| CRuby (JIT off) | ok | off | 5476.21 | 1.00x |
+| CRuby (YJIT) | ok | yjit | 36219.87 | 6.61x |
+| CRuby (ZJIT) | ok | zjit | 62749.56 | 11.46x |
+| Spinel (`rubyspins/spinel` `d0ddee02ac`) | ok | n/a | 160889.57 | 29.38x |
+| Spinel (`matz/spinel` `3789bc7b0d`) | ok | n/a | 161857.74 | 29.56x |

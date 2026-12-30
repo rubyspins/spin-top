@@ -13,7 +13,7 @@ options = {
 
 OptionParser.new do |opts|
   opts.banner = "Usage: ruby bench/clockwork_bloom.rb [options]"
-  opts.on("--ruby PATH", "CRuby binary to compare with YJIT off and on") { |v| options[:ruby_bin] = v }
+  opts.on("--ruby PATH", "CRuby binary to compare with JIT off, YJIT and ZJIT") { |v| options[:ruby_bin] = v }
   opts.on("--fork-root DIR", "rubyspins/spinel checkout (default: SPINEL_FORK_ROOT or SPINEL_ROOT)") { |v| options[:fork_root] = v }
   opts.on("--upstream-root DIR", "Upstream matz/spinel checkout (default: SPINEL_UPSTREAM_ROOT)") { |v| options[:upstream_root] = v }
   opts.on("--warmup N", Integer, "Warmup replays per runtime (default: 1)") { |v| options[:warmup] = v }

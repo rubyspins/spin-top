@@ -83,6 +83,12 @@ module ClockworkBloom
       RubyVM::YJIT.enabled? ? "enabled" : "disabled"
     end
 
+    def self.zjit_state
+      return "unavailable" unless defined?(RubyVM::ZJIT)
+
+      RubyVM::ZJIT.enabled? ? "enabled" : "disabled"
+    end
+
     def self.runtime_description
       return RUBY_DESCRIPTION if defined?(RUBY_DESCRIPTION)
 
@@ -94,6 +100,7 @@ module ClockworkBloom
       puts "ruby_engine=#{RUBY_ENGINE}"
       puts "ruby_description=#{runtime_description}"
       puts "yjit=#{yjit_state}"
+      puts "zjit=#{zjit_state}"
       puts "replay_version=#{Replay::VERSION}"
     end
 
@@ -114,7 +121,7 @@ module ClockworkBloom
       value > 0 ? value : fallback
     end
 
-    private_class_method :measure_runs, :median, :yjit_state, :runtime_description, :print_runtime, :print_result, :parse_positive
+    private_class_method :measure_runs, :median, :yjit_state, :zjit_state, :runtime_description, :print_runtime, :print_result, :parse_positive
   end
 end
 

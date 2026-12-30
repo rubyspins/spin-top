@@ -1,5 +1,5 @@
 module ClockworkBloom
-  # Pure parsing, validation and formatting for four-runtime benchmark reports.
+  # Pure parsing, validation and formatting for Clockwork Bloom benchmark reports.
   module Report
     def self.parse_kv(output)
       data = {}
@@ -20,10 +20,21 @@ module ClockworkBloom
       match ? match[1] : url
     end
 
-    def self.validate_yjit(expected, actual)
-      return nil if expected.nil? || expected == actual
+    def self.jit_label(yjit, zjit)
+      return "yjit+zjit" if yjit == "enabled" && zjit == "enabled"
+      return "yjit" if yjit == "enabled"
+      return "zjit" if zjit == "enabled"
 
-      "expected yjit=#{expected}, got yjit=#{actual || "missing"}"
+      "off"
+    end
+
+    def self.validate_jit(expected, yjit, zjit)
+      return nil if expected.nil?
+
+      actual = jit_label(yjit, zjit)
+      return nil if expected.to_s == actual
+
+      "expected jit=#{expected}, got yjit=#{yjit || "missing"} zjit=#{zjit || "missing"}"
     end
 
     def self.distinct_spinel_warning(rows)
@@ -45,7 +56,7 @@ module ClockworkBloom
     def self.format_table(rows)
       baseline = baseline_fps(rows)
       lines = [
-        "| Runtime | Status | YJIT | Median FPS | Speedup |",
+        "| Runtime | Status | JIT | Median FPS | Speedup |",
         "| --- | --- | --- | --- | --- |"
       ]
       rows.each { |row| lines << format_row(row, baseline) }
@@ -70,8 +81,8 @@ module ClockworkBloom
       fps_text = valid ? format("%.2f", row[:median_fps]) : "-"
       ratio = valid ? speedup(row[:median_fps], baseline) : nil
       speed_text = ratio ? format("%.2fx", ratio) : "-"
-      yjit_text = row[:yjit] || "-"
-      "| #{row[:label]} | #{row[:status]} | #{yjit_text} | #{fps_text} | #{speed_text} |"
+      jit_text = row[:jit] || "-"
+      "| #{row[:label]} | #{row[:status]} | #{jit_text} | #{fps_text} | #{speed_text} |"
     end
 
     def self.provenance_line(row)

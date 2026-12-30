@@ -95,7 +95,7 @@ spin-top run examples/kolobok.rb
 
 ## Speed
 
-A frame that moves 1,000 objects and writes them to the draw list takes 0.034 ms of Ruby compiled by Spinel, next to 0.031 ms in Go, 0.013 in Rust, 0.057 in LuaJIT and 1.3 in Python. [bench](bench/README.md) also includes the Clockwork Bloom replay benchmark comparing CRuby, CRuby with YJIT, `rubyspins/spinel` and upstream `matz/spinel`.
+A frame that moves 1,000 objects and writes them to the draw list takes 0.034 ms of Ruby compiled by Spinel, next to 0.031 ms in Go, 0.013 in Rust, 0.057 in LuaJIT and 1.3 in Python. [bench](bench/README.md) also includes the Clockwork Bloom replay benchmark comparing CRuby, YJIT, ZJIT, `rubyspins/spinel` and upstream `matz/spinel`.
 
 ## Limits
 

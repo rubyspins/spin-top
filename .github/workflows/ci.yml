@@ -30,6 +30,8 @@ jobs:
       - run: set -o pipefail; ruby --disable-yjit --enable-frozen-string-literal -Ilib test/clockwork_bloom_test.rb | diff test/clockwork_bloom_test.expected -
       - run: ruby --disable-yjit --enable-frozen-string-literal -Ilib bench/clockwork_bloom/worker.rb verify
       - run: ruby --yjit --enable-frozen-string-literal -Ilib bench/clockwork_bloom/worker.rb verify
+      - if: github.event_name != 'schedule'
+        run: ruby --zjit --enable-frozen-string-literal -Ilib bench/clockwork_bloom/worker.rb verify
 
   verify:
     name: Verify (${{ matrix.os }})

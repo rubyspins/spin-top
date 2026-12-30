@@ -32,8 +32,9 @@ module ClockworkBloom
 
     def specs
       [
-        { id: :cruby, label: "CRuby (YJIT off)", kind: :cruby, flag: "--disable-yjit", expected_yjit: "disabled" },
-        { id: :yjit, label: "CRuby (YJIT on)", kind: :cruby, flag: "--yjit", expected_yjit: "enabled" },
+        { id: :cruby, label: "CRuby (JIT off)", kind: :cruby, flag: "--disable-yjit", expected_jit: :off },
+        { id: :yjit, label: "CRuby (YJIT)", kind: :cruby, flag: "--yjit", expected_jit: :yjit },
+        { id: :zjit, label: "CRuby (ZJIT)", kind: :cruby, flag: "--zjit", expected_jit: :zjit, optional_jit: true },
         { id: :fork, label: "Spinel (rubyspins/spinel)", kind: :spinel, root: @fork_root },
         { id: :upstream, label: "Spinel (matz/spinel)", kind: :spinel, root: @upstream_root }
       ]
@@ -75,6 +76,8 @@ module ClockworkBloom
 
     def verify_and_time(spec, base_cmd, provenance)
       out, err, status = Open3.capture3(*base_cmd, "verify", chdir: ROOT)
+      return unavailable_row(spec, first_line(err)) if unavailable_jit?(spec, status, err)
+
       data = Report.parse_kv(out)
       error = verify_error(spec, data, err, status)
       return invalid_row(spec, data, provenance, error) if error
@@ -83,9 +86,17 @@ module ClockworkBloom
       measure_runtime(spec, base_cmd, data, provenance)
     end
 
+    def unavailable_jit?(spec, status, err)
+      return false unless spec[:optional_jit] && !status.success?
+
+      err.include?("invalid option") || err.include?("ZJIT") || err.include?("not enabled")
+    end
+
     def verify_error(spec, data, err, status)
-      yjit_err = Report.validate_yjit(spec[:expected_yjit], data["yjit"])
-      return ["invalid", yjit_err] if yjit_err
+      return ["unavailable", "jit=#{spec[:expected_jit]} unavailable"] if spec[:optional_jit] && data[spec[:expected_jit].to_s] == "unavailable"
+
+      jit_err = Report.validate_jit(spec[:expected_jit], data["yjit"], data["zjit"])
+      return ["invalid", jit_err] if jit_err
       return ["mismatch", data["mismatch"] || "replay verification failed"] if data["status"] == "mismatch"
       return ["failed", first_line(err)] unless status.success? && data["status"] == "ok"
 
@@ -97,8 +108,8 @@ module ClockworkBloom
       data = Report.parse_kv(out)
       return failed_row(spec, "bench failed", provenance, first_line(err)) unless status.success? && data["median_fps"]
 
-      yjit_err = Report.validate_yjit(spec[:expected_yjit], data["yjit"])
-      return invalid_row(spec, data, provenance, ["invalid", yjit_err]) if yjit_err
+      jit_err = Report.validate_jit(spec[:expected_jit], data["yjit"], data["zjit"])
+      return invalid_row(spec, data, provenance, ["invalid", jit_err]) if jit_err
 
       ok_row(spec, verify_data, provenance, data["median_fps"].to_f)
     end
@@ -118,9 +129,7 @@ module ClockworkBloom
     end
 
     def first_line(text) = text.to_s.lines.map(&:strip).find { |line| !line.empty? } || "no output"
-
     def unavailable_row(spec, detail) = { id: spec[:id], label: spec[:label], kind: spec[:kind], status: "unavailable", detail: }
-
     def failed_row(spec, status, provenance, detail) = { id: spec[:id], label: spec[:label], kind: spec[:kind], status:, provenance:, detail: }
 
     def invalid_row(spec, data, provenance, error)
@@ -129,7 +138,7 @@ module ClockworkBloom
         label: spec[:label],
         kind: spec[:kind],
         status: error[0],
-        yjit: data["yjit"],
+        jit: spec[:kind] == :spinel ? "n/a" : Report.jit_label(data["yjit"], data["zjit"]),
         description: data["ruby_description"],
         provenance:,
         detail: error[1]
@@ -142,7 +151,7 @@ module ClockworkBloom
         label: spec[:label],
         kind: spec[:kind],
         status: "ok",
-        yjit: spec[:kind] == :spinel ? "n/a" : data["yjit"],
+        jit: spec[:kind] == :spinel ? "n/a" : Report.jit_label(data["yjit"], data["zjit"]),
         description: data["ruby_description"],
         provenance:,
         median_fps:

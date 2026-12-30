@@ -1,0 +1,11 @@
+trig=[[256, 0], [181, 181], [0, 256], [-181, 181], [-256, 0], [-181, -181], [0, -256], [181, -181]]
+angle_to=[0, 32, 64, 96, 128, 160, 192, 224]
+graze_once=1 score=50
+thresholds=[2, 3, 4] phase=4 hp=0 defeated=true
+defeat: scene=lost frame=1505 lives=0 hp=636
+restarted: scene=play frame=0 hp=1440 lives=3 bullets=0 score=0 graze=0 phases=[]
+victory: scene=won frame=43 bullets=0 score=255
+fight: scene=lost frame=481 phase=1 hp=1402 graze=11 score=740 checksum=10220992
+replay: v=1 ok=true repeat=true
+replay_result: scene=won frames=4196 victory=4195 phases=[[2, 564], [3, 1825], [4, 2909]] score=20175 graze=203 checksum=10349964
+divergence_caught=true

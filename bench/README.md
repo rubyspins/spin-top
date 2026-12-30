@@ -22,3 +22,39 @@ The best of 8 to 15 runs of 300 frames each, on 2026-12-27, on an Apple M1 Max t
 ```sh
 ruby bench/run.rb      # needs SPINEL_ROOT; leaves out languages that are not installed
 ```
+
+## Clockwork Bloom (Ruby runtime comparison)
+
+[examples/clockwork_bloom.rb](../examples/clockwork_bloom.rb) is a playable four-phase bullet hell boss fight used as a deterministic Ruby runtime benchmark (similar in method to Optcarrot). Every runtime replays the same 4,196-frame victory through `SpinTop::Loop`, running gameplay `update` and `Screen` draw-command building without window display, GPU rendering or audio playback.
+
+Controls when playing (`spin-top run examples/clockwork_bloom.rb`): arrows or WASD to move, hold `X` (`:b`) for precise focus speed, automatic fire during combat, `Enter` or `Z` (`:start` / `:a`) to start or retry.
+
+### Local command and runtime selection
+
+```sh
+ruby bench/clockwork_bloom.rb \
+  --fork-root /path/to/rubyspins-spinel \
+  --upstream-root /path/to/matz-spinel
+```
+
+- `--ruby PATH` (or `RUBY_BIN`): CRuby binary compared with `--disable-yjit`, `--yjit` and `--zjit` (default: current Ruby; ZJIT is reported as `unavailable` on older Rubies without `--zjit`).
+- `--fork-root DIR` (or `SPINEL_FORK_ROOT`, falling back to `SPINEL_ROOT`): `rubyspins/spinel` checkout.
+- `--upstream-root DIR` (or `SPINEL_UPSTREAM_ROOT`): upstream `matz/spinel` checkout.
+- `--warmup N` (default `1`), `--runs N` (default `5`), `--verify-only` (check replay parity without timing).
+
+### Interpreting results
+
+- Spinel binaries compile outside the timer. Each runtime warms up in the same process that is timed, resets game state between fights, and reports the median FPS across five full replays.
+- Replay verification (phase transition frames, victory frame, score, graze count and sampled draw-command checksum) runs separately so checksum work does not inflate timed frames.
+- Speedup is relative to CRuby with JIT off (`1.00x`). Build failures, missing checkouts, invalid JIT states and replay mismatches are reported explicitly without a speed score.
+- Provenance prints Ruby version, JIT state and each Spinel checkout's repository, commit SHA and version string.
+
+Sample local run on 2026-12-30 (Apple Silicon, macOS, Ruby 4.1.0, `warmup=1`, `runs=5`):
+
+| Runtime | Status | JIT | Median FPS | Speedup |
+| --- | --- | --- | --- | --- |
+| CRuby (JIT off) | ok | off | 5476.21 | 1.00x |
+| CRuby (YJIT) | ok | yjit | 36219.87 | 6.61x |
+| CRuby (ZJIT) | ok | zjit | 62749.56 | 11.46x |
+| Spinel (`rubyspins/spinel` `d0ddee02ac`) | ok | n/a | 160889.57 | 29.38x |
+| Spinel (`matz/spinel` `3789bc7b0d`) | ok | n/a | 161857.74 | 29.56x |

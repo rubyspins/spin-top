@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require_relative "art"
 require_relative "boss"
 require_relative "flower"

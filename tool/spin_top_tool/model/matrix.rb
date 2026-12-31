@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinTopTool
   # Matrices of 4 by 4 numbers in columns, as glTF has them.
   module Matrix

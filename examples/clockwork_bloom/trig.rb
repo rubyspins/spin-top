@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module ClockworkBloom
   # Fixed-point integer geometry for exact cross-runtime parity.
   module Trig

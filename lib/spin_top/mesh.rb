@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinTop
   # A 3D shape made of colored triangles. Experimental.
   # The vertices are x, y, z in thousandths, and a color, in one flat array.

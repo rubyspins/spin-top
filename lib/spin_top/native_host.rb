@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinTop
   # The C in native/. Only the spin-top command builds it.
   module Native

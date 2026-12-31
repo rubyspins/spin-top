@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require "spin_top"
 
 # A square to push around, a box that turns, and a beep.

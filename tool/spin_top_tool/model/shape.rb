@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinTopTool
   # What a model file holds, whatever its format: triangles of points, a color for each, and where the points are in each pose.
   # Clips are [name, first pose, steps, milliseconds], as in lib/spin_top/model.rb.

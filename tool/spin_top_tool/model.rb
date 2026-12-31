@@ -27,8 +27,6 @@ module SpinTopTool
 
       @warnings = shape.warnings
       File.write(output, <<~RUBY)
-        # frozen_string_literal: true
-
         #{MARK}#{File.basename(@path)}.
         require "spin_top"
 

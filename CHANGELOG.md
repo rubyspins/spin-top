@@ -2,7 +2,7 @@
 
 ## [0.2.1] - 2026-12-31
 
-- The gem's files have no `# frozen_string_literal: true`: run Ruby with `--enable-frozen-string-literal` to freeze string literals, as Spinel does.
+- The gem's files have no `# frozen_string_literal: true`: run Ruby with `--enable-frozen-string-literal` to freeze string literals, as Spinel does. Neither do the models that `spin-top model` writes.
 
 ## [0.2.0] - 2026-12-30
 

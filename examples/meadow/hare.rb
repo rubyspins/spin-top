@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 # Made by spin-top model from hare.glb.
 require "spin_top"
 

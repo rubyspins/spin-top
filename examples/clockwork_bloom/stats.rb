@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module ClockworkBloom
   # Score, graze, hit and milestone telemetry for a fight.
   class Stats

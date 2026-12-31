@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require_relative "error"
 require_relative "model/gltf"
 require_relative "model/obj"
@@ -29,8 +27,6 @@ module SpinTopTool
 
       @warnings = shape.warnings
       File.write(output, <<~RUBY)
-        # frozen_string_literal: true
-
         #{MARK}#{File.basename(@path)}.
         require "spin_top"
 

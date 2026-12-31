@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require "optparse"
 require_relative "android"
 require_relative "desktop"

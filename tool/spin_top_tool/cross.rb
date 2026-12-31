@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require "digest"
 require "shellwords"
 require_relative "build_lines"

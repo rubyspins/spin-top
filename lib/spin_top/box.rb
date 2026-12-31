@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinTop
   # A box that things bump into, around the point x, y, z. In 2D, leave z at 0 and depth at 1.
   class Box

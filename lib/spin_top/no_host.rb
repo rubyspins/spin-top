@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinTop
   # Stands in for the window where there is none: on CRuby, and in a plain Spinel build.
   module Host

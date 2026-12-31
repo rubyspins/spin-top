@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinTop
   # A small picture written as text: one character for each pixel, named in a palette.
   # "." and " " are transparent.

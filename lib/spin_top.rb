@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require_relative "spin_top/version"
 require_relative "spin_top/input"
 require_relative "spin_top/sprite"

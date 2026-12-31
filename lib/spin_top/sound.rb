@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinTop
   # A short tone, which can slide from one pitch to another.
   class Sound

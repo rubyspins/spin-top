@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module SpinTop
   # The buttons of a keyboard, a gamepad and swipes, as one set of names.
   class Input

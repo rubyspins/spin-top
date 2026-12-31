@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module Kolobok
   # The forest: where one can go, and what is left to eat. The sides mirror each other.
   class Maze
